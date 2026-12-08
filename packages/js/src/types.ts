@@ -19,6 +19,10 @@ export interface Departement extends Provenance {
   readonly tri: string;
   readonly parent: null;
   readonly alias?: readonly string[];
+  /** Identifiant de la commune où se trouve le chef-lieu désigné par décret (localité du même nom). */
+  readonly chefLieu: string;
+  /** Texte qui fixe le chef-lieu, dans `sources` (décret n°2016-397). */
+  readonly chefLieuSource: string;
 }
 
 export interface Commune extends Provenance {

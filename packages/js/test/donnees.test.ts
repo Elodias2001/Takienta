@@ -99,6 +99,18 @@ describe("arrondissements", () => {
   });
 });
 
+describe("chefs-lieux des départements", () => {
+  it("chaque département a pour chef-lieu une de ses communes, fixée par le décret 2016-397", () => {
+    const parId = new Map(communes.map((c) => [c.id, c]));
+    for (const d of departements) {
+      expect(parId.get(d.chefLieu)?.parent, d.id).toBe(d.id);
+      expect(d.chefLieuSource).toBe("decret-2016-397");
+      expect(sources[d.chefLieuSource]).toBeDefined();
+    }
+    expect(departements.find((d) => d.id === "BJ-PL")?.chefLieu).toBe("BJ-PL-POB");
+  });
+});
+
 describe("pôles", () => {
   it("77 communes réparties sans doublon ni orphelin, effectifs 13 14 15 18 12 5", () => {
     expect(Object.fromEntries(poles.map((p) => [p.id, p.communes.length]))).toEqual({ "PO-NO": 13, "PO-NE": 14, "PO-CE": 15, "PO-SO": 18, "PO-SE": 12, "PO-GN": 5 });

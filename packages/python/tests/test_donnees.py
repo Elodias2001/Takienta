@@ -55,6 +55,8 @@ class TestIntegrite:
                  "source": e.source, "releveLe": e.releve_le, "confiance": e.confiance}
             if e.alias:
                 d["alias"] = list(e.alias)
+            if e.type == "departement":
+                d["chefLieu"], d["chefLieuSource"] = e.chef_lieu, e.chef_lieu_source
             return d
         assert [vers_json(d) for d in b.departements] == lire("data", "departements.json")
         assert [vers_json(c) for c in b.communes] == lire("data", "communes.json")
@@ -67,6 +69,15 @@ class TestIntegrite:
             e = reel[i["id"]]
             assert e.parent == i["parent"], i["id"]
             assert e.nom == i["nom"] or i["nom"] in e.alias, i["id"]
+
+
+class TestChefsLieux:
+    def test_chef_lieu_de_chaque_departement_selon_le_decret(self):
+        par_id = {c.id: c for c in b.communes}
+        for d in b.departements:
+            assert par_id[d.chef_lieu].parent == d.id, d.id
+            assert d.chef_lieu_source == "decret-2016-397" and d.chef_lieu_source in b.sources
+        assert next(d for d in b.departements if d.id == "BJ-PL").chef_lieu == "BJ-PL-POB"
 
 
 class TestArrondissements:

@@ -19,6 +19,10 @@ class Departement:
     #: Date du relevé, AAAA-MM-JJ.
     releve_le: str
     confiance: Confiance
+    #: Identifiant de la commune où se trouve le chef-lieu désigné par décret (localité du même nom).
+    chef_lieu: str
+    #: Texte qui fixe le chef-lieu, dans ``sources`` (décret n°2016-397).
+    chef_lieu_source: str
     alias: Tuple[str, ...] = ()
     type: str = "departement"
     parent: None = None

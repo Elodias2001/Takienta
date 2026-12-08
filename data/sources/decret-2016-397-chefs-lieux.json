@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "source": "decret-2016-397",
+  "note": "Décret n°2016-397 du 7 juillet 2016, article 1er, tableau des pages 1 et 2, relevé à l'image le 2026-12-08. Départements et localités chefs-lieux tels qu'imprimés, dans l'ordre du tableau.",
+  "chefsLieux": {
+    "Alibori": "Kandi",
+    "Atacora": "Natitingou",
+    "Atlantique": "Allada",
+    "Borgou": "Parakou",
+    "Collines": "Dassa-Zoumè",
+    "Couffo": "Aplahoué",
+    "Donga": "Djougou",
+    "Littoral": "Cotonou",
+    "Mono": "Lokossa",
+    "Ouémé": "Porto-Novo",
+    "Plateau": "Pobè",
+    "Zou": "Abomey"
+  }
+}
