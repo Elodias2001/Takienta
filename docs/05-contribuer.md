@@ -43,6 +43,47 @@ python -m pytest tests
 
 Le pipeline se rejoue entièrement hors ligne depuis `data/sources/`.
 
+## Publier une nouvelle version
+
+Cette étape revient à la mainteneuse du projet. Les deux paquets sortent toujours ensemble et avec le même numéro. npm et PyPI refusent de republier un numéro déjà en ligne : une erreur se corrige par une nouvelle version.
+
+**1. Changer le numéro aux trois endroits.** `packages/js/package.json` (`version`), `packages/python/pyproject.toml` (`version`) et `packages/python/src/benin_geo/__init__.py` (`__version__`). Le test `test_versions_identiques` échoue si l'un des trois diffère.
+
+**2. Tout reconstruire et tester**, avec les commandes de la section précédente, plus `pnpm test:site`. Puis commiter le changement de version.
+
+**3. Publier sur npm**, depuis `packages/js` :
+
+```bash
+pnpm build
+npm publish --dry-run
+npm login
+npm publish
+```
+
+`pnpm build` régénère les données avant de construire : le paquet publie le dossier `dist` tel qu'il est, sans le reconstruire. `--dry-run` affiche le nom, le numéro et la liste des fichiers sans rien envoyer : vérifiez-les avant de publier. `npm login` se fait avec le compte propriétaire du paquet. npm demande un code à usage unique si la double authentification est activée sur ce compte.
+
+**4. Publier sur PyPI**, depuis `packages/python`, dans l'environnement activé :
+
+```bash
+rm -rf dist
+python -m build
+python -m twine check dist/*
+python -m twine upload dist/*
+```
+
+Vider `dist` d'abord : sinon `twine upload` enverrait aussi les archives de la version précédente. Le paquet embarque `src/benin_geo/_generated.py`, produit par `node scripts/build-data.mjs` (l'étape 3 le régénère ; lancez-le si vous publiez sur PyPI seulement). `twine upload` demande un jeton d'API PyPI : utilisez un jeton limité au projet `benin-geo`, collé à l'invite, jamais écrit dans un fichier du dépôt.
+
+**5. Vérifier depuis les registres**, dans un dossier et un environnement neufs :
+
+```bash
+npm view benin-geo version
+python3 -m venv /tmp/verif-benin-geo
+/tmp/verif-benin-geo/bin/python -m pip install --no-cache-dir benin-geo
+/tmp/verif-benin-geo/bin/python -c "import benin_geo; print(benin_geo.__version__)"
+```
+
+Les deux numéros affichés doivent être celui de l'étape 1. Pousser ensuite le commit de version.
+
 ## Ce qui est refusé
 
 - Une recherche floue ou phonétique : elle rendrait des résultats plausibles mais faux.
