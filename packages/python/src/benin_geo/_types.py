@@ -65,9 +65,9 @@ class Arrondissement:
 class Pole:
     id: str
     nom: str
-    #: None quand aucun chef-lieu n'est confirmé (Grand-Nokoué).
+    #: None quand aucun texte ne fixe de chef-lieu (aucun pôle à ce jour).
     chef_lieu: Optional[str]
-    #: Identifiants de communes : chef-lieu en tête, puis ordre du champ ``tri``.
+    #: Identifiants de communes : chef-lieu en tête s'il est fixé, puis ordre du champ ``tri``.
     communes: Tuple[str, ...]
     source: str
     confiance: Confiance

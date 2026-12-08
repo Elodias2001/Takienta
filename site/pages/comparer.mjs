@@ -93,7 +93,7 @@ const corps = `<div class="wrap">
         </table>
       </div>
     </div>
-    <p class="note">Les arrondissements sont ceux de l'annexe de la loi n°2013-05, état de 2013, et les pôles sont provisoires.
+    <p class="note">Les arrondissements sont ceux de l'annexe de la loi n°2013-05, état de 2013, et les pôles ceux du Conseil des ministres du 7 octobre 2026.
       <a href="/carte">Voir la carte des pôles</a> · <a href="/provenance">Provenance</a></p>
   </section>
 </div>`;

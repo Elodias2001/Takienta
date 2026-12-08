@@ -2,9 +2,10 @@
 """Pipeline hors ligne : sources archivées vers data/departements.json, communes.json, poles.json.
 
 Entrées (toutes dans le dépôt, aucun appel réseau) :
-  data/identifiants.snapshot.json    identifiants figés, noms et parents
-  data/rapprochement-communes.json   les six libellés de la loi qui diffèrent du nom usuel
-  data/poles/poles-2026-09-23.json   calque des pôles et liste de référence des noms
+  data/identifiants.snapshot.json    identifiants figés, noms au figeage et parents
+  data/sources/loi-2021-14-communes.json   articles 4 et 5 de la loi 2021-14 : noms des départements et des communes
+  data/rapprochement-communes.json   les six libellés de la loi 2013-05 qui diffèrent du nom au figeage
+  data/sources/cm-2026-10-07-poles.json    composition des pôles (compte rendu du Conseil des ministres)
   data/sources/loi-2013-05-arrondissements.json   annexe de la loi 2013-05 (arrondissements et villages)
   data/identifiants-arrondissements.snapshot.json identifiants d'arrondissement
   data/sources.json                  registre des sources
@@ -21,11 +22,12 @@ from libelles_arrondissements import cle
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SOURCE_DEPARTEMENTS = "loi-97-028"
-SOURCE_COMMUNES = "loi-2013-05"
-SOURCE_POLES = "communique-marina-2026-09-23"
-SOURCE_ARRONDISSEMENTS = "loi-2013-05"
-CHEF_LIEU_NON_CONFIRME = {"Grand-Nokoué"}  # le cadrage met « - », le fichier source met Abomey-Calavi : on ne tranche pas
+SOURCE_DEPARTEMENTS = "loi-2021-14"   # article 4 (la loi 97-028 est abrogée par son article 562)
+SOURCE_COMMUNES = "loi-2021-14"       # article 5
+SOURCE_POLES = "cm-2026-10-07"        # compte rendu du Conseil des ministres, point I-1
+SOURCE_ARRONDISSEMENTS = "loi-2013-05"  # unités administratives maintenues par l'article 562 de la loi 2021-14
+# Ordre d'affichage des pôles, inchangé depuis le premier calque. Aucun texte ne fixe de chef-lieu de pôle.
+ORDRE_POLES = ["Nord-Ouest", "Nord-Est", "Centre", "Sud-Ouest", "Sud-Est", "Grand-Nokoué"]
 
 def lire(*chemin):
     with open(os.path.join(RACINE, *chemin), encoding="utf-8") as f:
@@ -47,73 +49,86 @@ def construire():
     snap = lire("data", "identifiants.snapshot.json")
     annexe = lire("data", "sources", "loi-2013-05-arrondissements.json")
     rapprochements = lire("data", "rapprochement-communes.json")["communes"]
-    entree_poles = lire("data", "poles", "poles-2026-09-23.json")
+    loi = lire("data", "sources", "loi-2021-14-communes.json")
+    entree_poles = lire("data", "sources", "cm-2026-10-07-poles.json")
     registre = lire("data", "sources.json")["sources"]
     for s in (SOURCE_DEPARTEMENTS, SOURCE_COMMUNES, SOURCE_POLES):
         if s not in registre:
             raise SystemExit("source absente du registre : " + s)
 
-    # Contrôle des noms entrants contre la liste de référence (le calque des pôles, recoupé le 27/09/2026).
-    ref_deps, ref_communes = set(), {}
-    for p in entree_poles["poles"]:
-        for dep, v in p["departements"].items():
-            ref_deps.add(dep)
-            for c in v["communes"]:
-                ref_communes[c] = dep
-    ids_deps = {i["nom"]: i["id"] for i in snap["identifiants"] if i["type"] == "departement"}
-    if set(ids_deps) != ref_deps:
-        raise SystemExit("départements différents de la référence : %s" % sorted(set(ids_deps) ^ ref_deps))
-    noms_figes = {i["nom"] for i in snap["identifiants"] if i["type"] == "commune"}
-    if noms_figes != set(ref_communes):
-        raise SystemExit("communes différentes entre l'instantané et la référence : %s" % sorted(noms_figes ^ set(ref_communes)))
-
-    ids_communes = {i["nom"]: i for i in snap["identifiants"] if i["type"] == "commune"}
+    deps_figes = {i["nom"]: i for i in snap["identifiants"] if i["type"] == "departement"}
+    ids_deps = {nom: i["id"] for nom, i in deps_figes.items()}
     ids_par_id = {i["id"]: i for i in snap["identifiants"] if i["type"] == "commune"}
     ids_deps_par_cle = {cle(nom): ident for nom, ident in ids_deps.items()}
-    for nom, dep in ref_communes.items():
-        if ids_communes[nom]["parent"] != ids_deps[dep]:
-            raise SystemExit("département incohérent pour " + nom)
 
-    # Les 77 communes sont nommées par l'annexe de la loi 2013-05, rangées par département. On rapproche chaque libellé
-    # imprimé du nom usuel (seul, ou par le fichier de rapprochement), on vérifie le département, et on garde comme
-    # alias le libellé de la loi quand il diffère du nom usuel.
-    par_cle = {cle(i["nom"]): i for i in snap["identifiants"] if i["type"] == "commune"}
+    # Libellés de l'annexe de la loi 2013-05 : chaque libellé imprimé est rapproché du nom au figeage (seul, ou par le
+    # fichier de rapprochement), avec contrôle du département. Ils servent de forme de contrôle et d'alias.
+    par_cle = {cle(i["nom"]): i for i in ids_par_id.values()}
     inverse = {}
     for cid, libelle in rapprochements.items():
         if libelle in inverse:
             raise SystemExit("libellé rapproché deux fois : " + libelle)
         inverse[libelle] = cid
-    appariees, alias_loi = {}, {}
+    libelle_2013, rapproches = {}, set()
     for c in annexe["communes"]:
         libelle = c["libelle"]
         cible = ids_par_id[inverse[libelle]] if libelle in inverse else par_cle.get(cle(libelle))
         if cible is None:
-            raise SystemExit("libellé de la loi sans commune : " + libelle)
+            raise SystemExit("libellé de la loi 2013-05 sans commune : " + libelle)
         if ids_deps_par_cle.get(cle(c["departement"])) != cible["parent"]:
-            raise SystemExit("département de la loi incohérent pour " + libelle)
-        if cible["id"] in appariees:
+            raise SystemExit("département de la loi 2013-05 incohérent pour " + libelle)
+        if cible["id"] in libelle_2013:
             raise SystemExit("commune appariée deux fois : " + cible["nom"])
-        appariees[cible["id"]] = libelle
+        libelle_2013[cible["id"]] = libelle
         if cle(libelle) != cle(cible["nom"]):
-            alias_loi[cible["id"]] = libelle
-    if set(alias_loi) != set(rapprochements):
-        raise SystemExit("rapprochement inutile ou manquant : %s" % sorted(set(alias_loi) ^ set(rapprochements)))
-    manquantes = [i["nom"] for i in snap["identifiants"] if i["type"] == "commune" and i["id"] not in appariees]
+            rapproches.add(cible["id"])
+    if rapproches != set(rapprochements):
+        raise SystemExit("rapprochement inutile ou manquant : %s" % sorted(rapproches ^ set(rapprochements)))
+    manquantes = [i["nom"] for i in ids_par_id.values() if i["id"] not in libelle_2013]
     if manquantes != ["Cotonou"]:
         raise SystemExit("seule Cotonou peut ne pas avoir d'en-tête de commune dans l'annexe : %s" % manquantes)
 
-    def entite(i, source, confiance, releve, alias=None):
-        e = {"id": i["id"], "type": i["type"], "nom": i["nom"], "tri": tri(i["nom"]),
+    # Noms en vigueur : articles 4 et 5 de la loi 2021-14. Chaque nom est contrôlé contre le nom au figeage ou le
+    # libellé de 2013, dans le même département. L'identifiant ne change jamais ; l'ancien nom devient un alias.
+    if {cle(n) for n in loi["departements"]} != set(ids_deps_par_cle):
+        raise SystemExit("départements de la loi 2021-14 différents de l'instantané")
+    nom_dep = {ids_deps_par_cle[cle(n)]: n for n in loi["departements"]}
+    nom_commune = {}
+    for dep, noms in loi["departements"].items():
+        dep_id = ids_deps_par_cle[cle(dep)]
+        for n in noms:
+            candidats = [i["id"] for i in ids_par_id.values() if i["parent"] == dep_id
+                         and cle(n) in {cle(i["nom"]), cle(libelle_2013.get(i["id"], ""))}]
+            if len(candidats) != 1:
+                raise SystemExit("commune de la loi 2021-14 sans correspondance unique : %s (%s)" % (n, dep))
+            if candidats[0] in nom_commune:
+                raise SystemExit("commune de la loi 2021-14 citée deux fois : " + n)
+            nom_commune[candidats[0]] = n
+    if set(nom_commune) != set(ids_par_id):
+        raise SystemExit("communes absentes de la loi 2021-14 : %s" % sorted(set(ids_par_id) - set(nom_commune)))
+
+    def alias_de(i, nom):
+        """Ancien nom (au figeage) s'il diffère, puis libellé de 2013 s'il n'est pas déjà retrouvable sans accents."""
+        alias = [i["nom"]] if i["nom"] != nom else []
+        lib = libelle_2013.get(i["id"])
+        if lib and cle(lib) not in {cle(nom), cle(i["nom"])}:
+            alias.append(lib)
+        return alias
+
+    def entite(i, nom, source, confiance, releve, alias=None):
+        e = {"id": i["id"], "type": i["type"], "nom": nom, "tri": tri(nom),
              "parent": i["parent"], "source": source, "releveLe": releve, "confiance": confiance}
         if alias:
-            e["alias"] = [alias]
+            e["alias"] = alias
         return e
 
     releve_loi = registre[SOURCE_DEPARTEMENTS]["dateReleve"]
     releve_communes = registre[SOURCE_COMMUNES]["dateReleve"]
-    departements = sorted((entite(i, SOURCE_DEPARTEMENTS, "officielle", releve_loi)
+    departements = sorted((entite(i, nom_dep[i["id"]], SOURCE_DEPARTEMENTS, registre[SOURCE_DEPARTEMENTS]["confiance"],
+                                  releve_loi, alias_de(i, nom_dep[i["id"]]))
                            for i in snap["identifiants"] if i["type"] == "departement"), key=lambda e: e["tri"])
-    communes = sorted((entite(i, SOURCE_COMMUNES, registre[SOURCE_COMMUNES]["confiance"], releve_communes, alias_loi.get(i["id"]))
+    communes = sorted((entite(i, nom_commune[i["id"]], SOURCE_COMMUNES, registre[SOURCE_COMMUNES]["confiance"],
+                              releve_communes, alias_de(i, nom_commune[i["id"]]))
                        for i in snap["identifiants"] if i["type"] == "commune"), key=lambda e: (e["parent"], e["tri"]))
 
     # Arrondissements : la liste de l'annexe de la loi 2013-05, avec les identifiants de l'instantané.
@@ -136,20 +151,33 @@ def construire():
         arrondissements.append(e)
     arrondissements.sort(key=lambda e: e["id"])
 
-    # Pôles : chef-lieu en tête, puis ordre du champ tri.
-    poles = []
-    for p in entree_poles["poles"]:
-        noms = [c for v in p["departements"].values() for c in v["communes"]]
-        chef = None if p["nom"] in CHEF_LIEU_NON_CONFIRME else p["chefLieu"]
-        noms.sort(key=lambda n: (n != chef, tri(n)))
-        poles.append({"id": id_pole(p["nom"]), "nom": p["nom"],
-                      "chefLieu": ids_communes[chef]["id"] if chef else None,
-                      "communes": [ids_communes[n]["id"] for n in noms],
-                      "source": p["source"], "confiance": p["confiance"]})
-    if any(q["source"] != SOURCE_POLES for q in entree_poles["poles"]):
-        raise SystemExit("source de pôle inattendue")
-    calque = {"schemaVersion": 1, "calque": "poles", "effectifAu": entree_poles["effectifAu"],
-              "provisoire": entree_poles["provisoire"], "poles": poles}
+    # Pôles : composition du compte rendu du 7 octobre 2026, noms contrôlés contre le nom en vigueur, le nom au
+    # figeage ou un alias. Aucun texte ne fixe de chef-lieu : null partout. Communes dans l'ordre du champ tri.
+    if sorted(entree_poles["poles"]) != sorted(ORDRE_POLES):
+        raise SystemExit("pôles du compte rendu différents de ceux attendus : %s" % sorted(entree_poles["poles"]))
+    formes = {}
+    for c in communes:
+        for f in {c["nom"], ids_par_id[c["id"]]["nom"], *c.get("alias", ())}:
+            formes.setdefault(cle(f), set()).add(c["id"])
+    poles, vues = [], set()
+    for nom in ORDRE_POLES:
+        ids = []
+        for n in entree_poles["poles"][nom]:
+            trouve = formes.get(cle(n), set())
+            if len(trouve) != 1:
+                raise SystemExit("commune du compte rendu sans correspondance unique : " + n)
+            ids.append(next(iter(trouve)))
+        if vues & set(ids) or len(set(ids)) != len(ids):
+            raise SystemExit("commune rangée dans deux pôles : " + nom)
+        vues |= set(ids)
+        noms = {c["id"]: c["tri"] for c in communes}
+        poles.append({"id": id_pole(nom), "nom": nom, "chefLieu": None,
+                      "communes": sorted(ids, key=lambda i: noms[i]),
+                      "source": SOURCE_POLES, "confiance": registre[SOURCE_POLES]["confiance"]})
+    if vues != set(ids_par_id):
+        raise SystemExit("communes sans pôle : %s" % sorted(set(ids_par_id) - vues))
+    calque = {"schemaVersion": 1, "calque": "poles", "effectifAu": registre[SOURCE_POLES]["datePublication"],
+              "provisoire": registre[SOURCE_POLES]["confiance"] == "provisoire", "poles": poles}
     return {"departements.json": departements, "communes.json": communes, "arrondissements.json": arrondissements, "poles.json": calque}
 
 def serialiser(doc):

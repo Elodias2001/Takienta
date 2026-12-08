@@ -19,7 +19,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^PO-[A-Z]{2,3}$" },
           "nom": { "type": "string", "minLength": 1 },
-          "chefLieu": { "oneOf": [{ "type": "string", "pattern": "^BJ-[A-Z]{2}-[A-Z]{2,4}$" }, { "type": "null" }], "description": "Null pour le Grand-Nokoué, qui n'a pas de chef-lieu." },
+          "chefLieu": { "oneOf": [{ "type": "string", "pattern": "^BJ-[A-Z]{2}-[A-Z]{2,4}$" }, { "type": "null" }], "description": "Null quand aucun texte ne fixe de chef-lieu : c'est le cas de tous les pôles (compte rendu du 7 octobre 2026)." },
           "communes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^BJ-[A-Z]{2}-[A-Z]{2,4}$" }, "description": "Chef-lieu en tête quand il existe, puis ordre du champ tri." },
           "source": { "type": "string" },
           "confiance": { "enum": ["officielle", "derivee", "provisoire"] }

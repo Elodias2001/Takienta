@@ -8,12 +8,12 @@ Départements, communes, arrondissements et pôles de développement, hors ligne
 
 | Niveau | Nombre | Source | Statut |
 |---|---|---|---|
-| Départements | 12 | Loi n°97-028 du 15 janvier 1999, article 6 | officielle |
-| Communes | 77 | Annexe de la loi n°2013-05 | officielle |
+| Départements | 12 | Loi n°2021-14 du 20 décembre 2021, article 4 | officielle |
+| Communes | 77 | Loi n°2021-14 du 20 décembre 2021, article 5 | officielle |
 | Arrondissements | 546 | Annexe de la loi n°2013-05, état de 2013 | officielle, niveau provisoire |
-| Pôles de développement | 6 | Communiqué du 23 septembre 2026, aucun décret retrouvé | provisoire |
+| Pôles de développement | 6 | Compte rendu du Conseil des ministres du 7 octobre 2026 | officielle |
 
-Les arrondissements décrivent l'état de 2013 : les lois postérieures n'ont pas été recherchées. Les pôles n'ont pas encore de décret. La page de provenance du site et la fiche [Modèle de données](docs/03-modele-de-donnees.md) disent ce que l'on sait, ce que l'on ne sait pas encore et comment le vérifier. Les documents qui fondent les données sont archivés dans `data/sources/`, avec leur empreinte SHA-256, et la construction ne rappelle jamais le réseau.
+Les arrondissements décrivent encore l'état de 2013 : la loi n°2015-01 a remplacé l'annexe, mais la seule copie trouvée est incomplète. Les pôles n'ont pas de décret ni de chef-lieu fixé. La page de provenance du site et la fiche [Modèle de données](docs/03-modele-de-donnees.md) disent ce que l'on sait, ce que l'on ne sait pas encore et comment le vérifier. Les documents qui fondent les données sont archivés dans `data/sources/`, avec leur empreinte SHA-256, et la construction ne rappelle jamais le réseau.
 
 ## Statut
 

@@ -61,9 +61,12 @@ class TestIntegrite:
         assert set(b.sources) == set(lire("data", "sources.json")["sources"])
 
     def test_aucun_identifiant_fige_ne_disparait_ni_ne_change(self):
-        reel = {e.id: (e.nom, e.parent) for e in (*b.departements, *b.communes)}
+        """Identifiant et parent inchangés ; un nom changé par la loi 2021-14 garde l'ancien en alias."""
+        reel = {e.id: e for e in (*b.departements, *b.communes)}
         for i in lire("data", "identifiants.snapshot.json")["identifiants"]:
-            assert reel.get(i["id"]) == (i["nom"], i["parent"]), i["id"]
+            e = reel[i["id"]]
+            assert e.parent == i["parent"], i["id"]
+            assert e.nom == i["nom"] or i["nom"] in e.alias, i["id"]
 
 
 class TestArrondissements:
@@ -136,16 +139,13 @@ class TestPoles:
         toutes = [c for p in b.poles for c in p.communes]
         assert len(toutes) == 77 and set(toutes) == {c.id for c in b.communes}
 
-    def test_chef_lieu_en_tete_grand_nokoue_sans_chef_lieu(self):
-        for p in b.poles:
-            if p.id == "PO-GN":
-                assert p.chef_lieu is None
-            else:
-                assert p.communes[0] == p.chef_lieu
+    def test_aucun_chef_lieu_sans_texte(self):
+        """Le compte rendu du Conseil des ministres ne fixe aucun chef-lieu."""
+        assert all(p.chef_lieu is None for p in b.poles)
 
-    def test_calque_provisoire_et_date(self):
-        assert b.calque_poles.effectif_au == "2026-09-23" and b.calque_poles.provisoire is True
-        assert all(p.confiance == "provisoire" for p in b.poles)
+    def test_calque_officiel_date_du_compte_rendu(self):
+        assert b.calque_poles.effectif_au == "2026-10-07" and b.calque_poles.provisoire is False
+        assert all(p.source == "cm-2026-10-07" and p.confiance == "officielle" for p in b.poles)
 
 
 class TestApi:

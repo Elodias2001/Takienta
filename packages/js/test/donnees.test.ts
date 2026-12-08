@@ -42,10 +42,12 @@ describe("intégrité", () => {
     expect(JSON.parse(JSON.stringify(sources))).toEqual(lire("sources.json").sources);
   });
 
-  it("aucun identifiant figé ne disparaît ni ne change (invariant 4)", () => {
-    const reel = new Map([...departements, ...communes].map((e) => [e.id, [e.nom, e.parent]]));
+  it("aucun identifiant figé ne disparaît ni ne change (invariant 4), un nom changé reste en alias", () => {
+    const reel = new Map([...departements, ...communes].map((e) => [e.id, e]));
     for (const i of lire("identifiants.snapshot.json").identifiants) {
-      expect(reel.get(i.id), i.id).toEqual([i.nom, i.parent]);
+      const e = reel.get(i.id);
+      expect(e?.parent, i.id).toBe(i.parent);
+      if (e?.nom !== i.nom) expect(e?.alias, i.id).toContain(i.nom);
     }
   });
 });
@@ -105,15 +107,12 @@ describe("pôles", () => {
     expect(toutes).toHaveLength(77);
   });
 
-  it("chef-lieu en tête, Grand-Nokoué sans chef-lieu confirmé", () => {
-    for (const p of poles) {
-      if (p.id === "PO-GN") expect(p.chefLieu).toBeNull();
-      else expect(p.communes[0]).toBe(p.chefLieu);
-    }
+  it("aucun chef-lieu : le compte rendu du Conseil des ministres n'en fixe pas", () => {
+    expect(poles.every((p) => p.chefLieu === null)).toBe(true);
   });
 
-  it("le calque est provisoire et daté", () => {
-    expect(calquePoles).toEqual({ effectifAu: "2026-09-23", provisoire: true });
-    expect(poles.every((p) => p.confiance === "provisoire")).toBe(true);
+  it("le calque suit le compte rendu du 7 octobre 2026, daté et sourcé", () => {
+    expect(calquePoles).toEqual({ effectifAu: "2026-10-07", provisoire: false });
+    expect(poles.every((p) => p.source === "cm-2026-10-07" && p.confiance === "officielle")).toBe(true);
   });
 });

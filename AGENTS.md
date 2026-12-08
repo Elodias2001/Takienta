@@ -54,15 +54,20 @@ machine ne doit jamais apparaître. Avant un commit : `git var GIT_AUTHOR_IDENT`
     son identifiant et gagne un alias. `tests/test_instantane.py` le garde.
   - ne pas régénérer l'instantané. Le script n'écrit que dans un chemin donné en argument.
 - **Les pôles ne sont jamais dans l'identifiant d'une commune.** Atlantique et Ouémé
-  sont coupés entre plusieurs pôles et le calque est provisoire. Il est versionné et
-  daté séparément.
+  sont coupés entre plusieurs pôles, et les pôles sont fixés par une décision du Conseil des
+  ministres, pas par la loi : ils peuvent changer. Le calque est versionné et daté séparément.
 - **Pôles** : réunion de départements entiers, sauf le Grand-Nokoué (Abomey-Calavi et
-  Ouidah pris dans l'Atlantique, Porto-Novo et Sèmè-Kpodji dans l'Ouémé). Le total de
-  77 doit tomber juste : c'est un test, pas une remarque. Statut `provisoire` tant
-  qu'aucun décret n'existe.
+  Ouidah pris dans l'Atlantique, Porto-Novo et Sèmè-Podji dans l'Ouémé). Le total de
+  77 doit tomber juste : c'est un test, pas une remarque. **Source : le compte rendu du Conseil
+  des ministres du 7 octobre 2026** (`cm-2026-10-07`, extrait `data/sources/cm-2026-10-07-poles.json`),
+  décision d'Elodias du 2026-12-08 : un compte rendu officiel du Conseil des ministres est une
+  source. Confiance `officielle`, `provisoire: false`. Le texte ne fixe aucun chef-lieu :
+  `chefLieu` vaut `null` partout. Les chefs-lieux de l'ancien communiqué venaient de la presse :
+  ne pas les remettre sans un texte officiel.
 - **Arrondissements : 546, d'après l'annexe de la loi n°2013-05** (`data/sources/loi-2013-05.pdf`,
-  article 14), état de 2013. Les modifications ultérieures n'ont pas été recherchées : le
-  niveau reste à marquer `provisoire` tant que ce n'est pas fait. La liste extraite est
+  article 14), état de 2013. La loi n°2021-14 (article 562) maintient ces unités telles que
+  modifiées par la loi n°2015-01, qui remplace l'annexe. La seule copie trouvée de l'annexe de
+  2015 est incomplète : le niveau reste `provisoire` tant qu'on n'en a pas une entière. La liste extraite est
   `data/sources/loi-2013-05-arrondissements.json` (tests : `tests/test_annexe_2013.py`).
   Kandi 1, 2 et 3 sont des arrondissements légaux (la loi les nomme ainsi). Tout autre découpage
   « ZONE 1 », « ZONE 2 » n'est pas dans la loi : ne pas l'utiliser.
@@ -86,8 +91,11 @@ machine ne doit jamais apparaître. Avant un commit : `git var GIT_AUTHOR_IDENT`
 **Ne citer dans le dépôt, le site, la documentation ou les paquets que des sources publiques.** Une
 donnée dont la source n'est pas publique et citable n'entre pas dans `data/`, et son nom ne figure
 nulle part : ni dans le registre, ni dans une note, ni dans un test, ni dans un commit. Les
-communes sont fondées sur l'annexe de la loi n°2013-05, avec `data/rapprochement-communes.json` pour
-les six libellés de la loi qui diffèrent du nom usuel. Tout ce qui ne relève pas du public se règle avec
+départements et les communes sont fondés sur la loi n°2021-14 (articles 4 et 5, extrait
+`data/sources/loi-2021-14-communes.json`). **Décision d'Elodias du 2026-12-08 : le nom affiché est
+celui de la loi 2021-14** ; l'ancien nom (celui de l'instantané) passe en alias, l'identifiant ne
+change pas. Les libellés de la loi n°2013-05 restent un contrôle et des alias, avec
+`data/rapprochement-communes.json` pour les six qui diffèrent du nom de l'instantané. Tout ce qui ne relève pas du public se règle avec
 Elodias, hors du dépôt.
 
 ## Paquet JS (packages/js)
@@ -205,7 +213,7 @@ Elodias, hors du dépôt.
   générés par `scripts/build-carte.mjs`. Deux noms du fichier diffèrent d'orthographe (Kobli = Cobly,
   Akpo-Misserete = Akpro-Missérété) : rapprochement écrit dans `source-communes.json`, le script échoue si une
   commune manque ou se répète. Des tracés dont l'origine est inconnue (ceux d'un autre projet) ne se publient pas.
-  Les pôles y sont colorés avec le statut provisoire toujours affiché.
+  Les pôles y sont colorés avec leur source (compte rendu du 7 octobre 2026) ; le badge provisoire suit le calque.
   Les vignettes de partage de l'accueil et de `/carte` montrent aussi cette carte (`site/og.mjs`, option `carte`) : son
   attribution est écrite dans l'image et testée. `scripts/chrome.mjs` supprime le PNG avant la capture, sinon un ancien
   fichier stable passe pour le nouveau rendu.

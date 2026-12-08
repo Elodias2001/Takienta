@@ -64,9 +64,9 @@ export interface ArrondissementsCompacts {
 export interface Pole {
   readonly id: string;
   readonly nom: string;
-  /** Null quand aucun chef-lieu n'est confirmé (Grand-Nokoué). */
+  /** Null quand aucun texte ne fixe de chef-lieu (aucun pôle à ce jour). */
   readonly chefLieu: string | null;
-  /** Identifiants de communes : chef-lieu en tête, puis ordre du champ `tri`. */
+  /** Identifiants de communes : chef-lieu en tête s'il est fixé, puis ordre du champ `tri`. */
   readonly communes: readonly string[];
   readonly source: string;
   readonly confiance: Confiance;

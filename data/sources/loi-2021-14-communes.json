@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "source": "loi-2021-14",
+  "note": "Articles 4 et 5 de la loi n°2021-14 du 20 décembre 2021, pages 2 et 3, relevés à l'image et revérifiés le 2026-12-08. Communes dans l'ordre imprimé. L'apostrophe typographique de N'Dali est ramenée à l'apostrophe droite. « Ouidah Sô-Ava » est imprimé sans virgule : ce sont deux communes. Le total de 77 n'est pas imprimé : c'est le compte des communes listées.",
+  "departements": {
+    "Alibori": [
+      "Banikoara",
+      "Gogounou",
+      "Kandi",
+      "Karimama",
+      "Malanville",
+      "Ségbana"
+    ],
+    "Atacora": [
+      "Boukombé",
+      "Cobly",
+      "Kérou",
+      "Kouandé",
+      "Matéri",
+      "Natitingou",
+      "Ouassa-Péhunco",
+      "Tanguiéta",
+      "Toucountouna"
+    ],
+    "Atlantique": [
+      "Abomey-Calavi",
+      "Allada",
+      "Kpomassè",
+      "Ouidah",
+      "Sô-Ava",
+      "Toffo",
+      "Tori-Bossito",
+      "Zê"
+    ],
+    "Borgou": [
+      "Bembèrèkè",
+      "Kalalé",
+      "N'Dali",
+      "Nikki",
+      "Parakou",
+      "Pèrèrè",
+      "Sinendé",
+      "Tchaourou"
+    ],
+    "Collines": [
+      "Bantè",
+      "Dassa-Zoumé",
+      "Glazoué",
+      "Ouessè",
+      "Savalou",
+      "Savè"
+    ],
+    "Couffo": [
+      "Aplahoué",
+      "Djakotomey",
+      "Dogbo",
+      "Lalo",
+      "Klouékanmè",
+      "Toviklin"
+    ],
+    "Donga": [
+      "Bassila",
+      "Copargo",
+      "Djougou",
+      "Ouaké"
+    ],
+    "Littoral": [
+      "Cotonou"
+    ],
+    "Mono": [
+      "Athiémé",
+      "Bopa",
+      "Comè",
+      "Grand-Popo",
+      "Houéyogbé",
+      "Lokossa"
+    ],
+    "Ouémé": [
+      "Adjarra",
+      "Adjohoun",
+      "Aguégués",
+      "Akpro-Missérété",
+      "Avrankou",
+      "Bonou",
+      "Dangbo",
+      "Porto-Novo",
+      "Sèmè-Podji"
+    ],
+    "Plateau": [
+      "Adja-Ouèrè",
+      "Ifangni",
+      "Kétou",
+      "Pobè",
+      "Sakété"
+    ],
+    "Zou": [
+      "Abomey",
+      "Agbangnizoun",
+      "Bohicon",
+      "Covè",
+      "Djidja",
+      "Ouinhi",
+      "Zagnanado",
+      "Za-Kpota",
+      "Zogbodomey"
+    ]
+  }
+}

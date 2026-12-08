@@ -62,9 +62,9 @@ const corps = `<div class="wrap">
       <div class="mur"><span class="chiffre">${compte.departements}</span><span class="legende">départements</span></div>
       <div class="mur"><span class="chiffre">${compte.communes}</span><span class="legende">communes</span></div>
       <div class="mur"><span class="chiffre">${compte.arrondissements}</span><span class="legende">arrondissements</span><br><span class="badge provisoire">provisoire</span></div>
-      <div class="mur"><span class="chiffre">${compte.poles}</span><span class="legende">pôles de développement</span><br><span class="badge provisoire">provisoire</span></div>
+      <div class="mur"><span class="chiffre">${compte.poles}</span><span class="legende">pôles de développement</span>${donnees.calquePoles.provisoire ? '<br><span class="badge provisoire">provisoire</span>' : ""}</div>
     </div>
-    <p>Les arrondissements décrivent l'état de 2013 et les pôles n'ont pas encore de décret : la page
+    <p>Les arrondissements décrivent encore l'état de 2013, en attendant une copie entière de l'annexe de 2015 : la page
        <a href="/provenance">Provenance</a> dit ce que l'on sait et ce que l'on ne sait pas.</p>
   </section>
 
@@ -77,8 +77,8 @@ const corps = `<div class="wrap">
     <h2 id="angles">Trois choses qui comptent</h2>
     <div class="grille">
       <div class="mur"><h3>Les pôles</h3>
-        <p>Les six pôles de développement présentés le 23 septembre 2026 sont dans les données, versionnés et datés à part.
-           Ils restent marqués provisoires tant qu'aucun décret ne les fixe.</p></div>
+        <p>Les ${compte.poles} pôles de développement créés par le Conseil des ministres du 7 octobre 2026 sont dans les données,
+           versionnés et datés à part, avec la composition de son compte rendu officiel.</p></div>
       <div class="mur"><h3>La provenance</h3>
         <p>Chaque enregistrement porte sa source. Les documents qui fondent les données sont archivés dans le dépôt, avec leur
            empreinte, et le build ne rappelle jamais un site officiel.</p></div>

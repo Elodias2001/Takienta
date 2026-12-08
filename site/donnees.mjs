@@ -16,6 +16,7 @@ const arrondissements = lire("data", "arrondissements.json");
 const calque = lire("data", "poles.json");
 const registre = lire("data", "sources.json").sources;
 const carte = lire("assets", "carte", "source.json");
+const figes = new Map(lire("data", "identifiants.snapshot.json").identifiants.map((i) => [i.id, i.nom]));
 
 const distinct = (liste, champ) => [...new Set(liste.map((e) => e[champ]))].sort();
 const nombre = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ");
@@ -44,7 +45,9 @@ export const donnees = {
     poles: distinct(calque.poles, "confiance"),
   },
   arrondissementsProvisoires: arrondissements.every((a) => a.provisoire === true),
-  grandNokoueSansChefLieu: calque.poles.find((p) => p.id === "PO-GN")?.chefLieu === null,
+  aucunChefLieuDePole: calque.poles.every((p) => p.chefLieu === null),
+  // Communes dont la loi n°2021-14 écrit le nom autrement qu'à la création des identifiants : l'ancien nom reste un alias.
+  renommees: communes.filter((c) => c.nom !== figes.get(c.id)).map((c) => ({ id: c.id, nom: c.nom, ancien: figes.get(c.id) })),
   exemple: arrondissements.find((a) => a.id === "BJ-AL-KAN-04"),
   nombre,
 };

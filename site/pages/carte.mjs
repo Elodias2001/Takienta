@@ -4,6 +4,8 @@ import { coquille, esc } from "../layout.mjs";
 import { TEINTES, arrondissementsDe, nomDepartement, poleDe, ratioCommunes, sourceCommunes, traces, viewBoxCommunes, commune } from "../communes.mjs";
 
 const { poles, communes, calquePoles } = donnees;
+// Le badge suit le calque : il disparaît quand les pôles ne sont plus provisoires.
+const badgePoles = calquePoles.provisoire ? ' <span class="badge provisoire">provisoire</span>' : "";
 const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
 const nomPole = Object.fromEntries(poles.map((p) => [p.id, p.nom]));
 
@@ -52,13 +54,13 @@ const fichesCommunes = communes
   .map((c) => {
     const p = poleDe(c.id);
     const n = arrondissementsDe(c.id).length;
-    return `<div class="info" id="i-${c.id}"><b>${esc(c.nom)}</b>${esc(nomDepartement[c.parent])} · ${pluriel(n, "arrondissement", "arrondissements")}<br>Pôle : ${esc(p.nom)} <span class="badge provisoire">provisoire</span><br><code class="id">${c.id}</code></div>`;
+    return `<div class="info" id="i-${c.id}"><b>${esc(c.nom)}</b>${esc(nomDepartement[c.parent])} · ${pluriel(n, "arrondissement", "arrondissements")}<br>Pôle : ${esc(p.nom)}${badgePoles}<br><code class="id">${c.id}</code></div>`;
   })
   .join("\n        ");
 
 const fichesPoles = poles
   .map((p) => {
-    const chef = p.chefLieu ? `Chef-lieu : ${esc(commune[p.chefLieu].nom)}` : "Chef-lieu : non confirmé";
+    const chef = p.chefLieu ? `Chef-lieu : ${esc(commune[p.chefLieu].nom)}` : "Chef-lieu : aucun texte ne le fixe";
     return `<div class="info" id="ip-${p.id}"><b>${esc(p.nom)}</b>${pluriel(p.communes.length, "commune", "communes")}<br>${chef}<br><code class="id">${p.id}</code></div>`;
   })
   .join("\n        ");
@@ -92,8 +94,8 @@ const corps = `<div class="wrap">
       <ul class="legende-p" aria-label="Pôles de développement">
           ${legende}
       </ul>
-      <p class="note"><span class="badge provisoire">provisoire</span> Les pôles viennent d'un communiqué du 23 septembre 2026 (calque du ${esc(calquePoles.effectifAu)}) : aucun décret n'a été retrouvé.
-        La composition est recoupée, mais elle peut changer. Les contours datent de ${esc(sourceCommunes.anneeRepresentee)} et ne servent qu'à illustrer.</p>
+      <p class="note">Les pôles sont ceux du compte rendu du Conseil des ministres du 7 octobre 2026 (calque du ${esc(calquePoles.effectifAu)}),
+        publié par le Secrétariat général du Gouvernement. Ce n'est pas un décret, et aucun chef-lieu n'y est fixé. Les contours datent de ${esc(sourceCommunes.anneeRepresentee)} et ne servent qu'à illustrer.</p>
       <p><a href="/comparer">Comparer deux communes</a> · <a href="/provenance">Voir la provenance des données</a></p>
     </div>
   </section>
@@ -101,7 +103,7 @@ const corps = `<div class="wrap">
 
 export default coquille({
   titre: `${site.nom} : la carte des communes et des pôles du Bénin`,
-  description: `Les ${communes.length} communes du Bénin colorées par pôle de développement, avec leur département, leurs arrondissements et le statut provisoire des pôles.`,
+  description: `Les ${communes.length} communes du Bénin colorées par pôle de développement, avec leur département, leurs arrondissements et la source de chaque pôle.`,
   chemin: "/carte",
   styleEnPlus: style,
   corps,

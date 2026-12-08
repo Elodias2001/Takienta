@@ -84,7 +84,7 @@ export function emboitement() {
         <li class="l-com"><b>${esc(comCode)}</b> : ${esc(com.nom)}, les trois premières lettres de son nom.</li>
         <li><b>${esc(numero)}</b> : ${esc(exemple.nom)}, son numéro dans la commune. Il ne change jamais.</li>
       </ul>
-      <p class="note-pole">Le pôle n'entre jamais dans l'identifiant : le calque des pôles est provisoire, et l'Atlantique comme l'Ouémé sont répartis sur deux pôles.</p>
+      <p class="note-pole">Le pôle n'entre jamais dans l'identifiant : les pôles sont fixés par une décision du Conseil des ministres, pas par la loi, et l'Atlantique comme l'Ouémé sont répartis sur deux pôles.</p>
     </div>
   </div>`;
 }
