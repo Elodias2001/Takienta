@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "benin-geo"
-version = "0.1.0"
+version = "0.2.0"
 description = "La structure administrative du Bénin, avec la source de chaque enregistrement. Hors ligne, sans dépendance."
 readme = "README.md"
 requires-python = ">=3.9"
