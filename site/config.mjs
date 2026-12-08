@@ -51,7 +51,9 @@ export const hebergement = {
   site: "https://www.hostinger.fr",
   localisation: "Paris, France",
   dns: "Cloudflare, en mode « DNS only » : le trafic ne transite pas par Cloudflare.",
-  // Journaux Docker : json-file, 10 Mo par fichier, 3 fichiers conservés.
+  // Journaux Docker : json-file, 10 Mo par fichier, 3 fichiers conservés. Ce réglage n'est pas dans les
+  // fichiers compose : c'est celui du démon Docker de l'hôte (/etc/docker/daemon.json), appliqué au
+  // conteneur takienta-site (vérifié sur le VPS le 2026-12-08). Un compose qui fixerait `logging` le remplacerait.
   journaux: "rotation automatique à 30 Mo cumulés, sans durée fixe",
 };
 

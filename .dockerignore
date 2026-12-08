@@ -17,3 +17,4 @@ data/sources
 assets/carte/*.geojson
 assets/carte/*.metadata.json
 docs/cadrage
+docs/documentation

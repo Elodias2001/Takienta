@@ -16,14 +16,30 @@ Une correction doit s'appuyer sur un texte : une loi, un décret, une publicatio
 
 Ne complétez jamais un trou au jugé, et n'ajustez jamais une valeur attendue pour qu'un test passe : si un compte ne tombe pas juste, on cherche pourquoi.
 
-## Reconstruire et tester
+## Préparer l'environnement
+
+Les outils de développement Python (pytest, mypy, jsonschema, build, twine) s'installent dans un environnement local, `.venv/`, ignoré par Git :
 
 ```bash
-python3 scripts/construire-donnees.py
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+pnpm install
+```
+
+## Reconstruire et tester
+
+Depuis l'environnement activé :
+
+```bash
+python scripts/construire-donnees.py
 node scripts/build-data.mjs
 pnpm --filter benin-geo test
-python3 -m pytest
+python -m pytest packages/python
+python -m pytest tests
 ```
+
+`pnpm --filter benin-geo test` reconstruit le paquet JavaScript avant de le tester. Les tests de `tests/` lisent ce paquet construit, notamment le test de parité entre JavaScript et Python : lancez-les après lui.
 
 Le pipeline se rejoue entièrement hors ligne depuis `data/sources/`.
 

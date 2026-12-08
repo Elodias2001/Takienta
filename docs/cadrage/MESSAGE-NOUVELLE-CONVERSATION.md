@@ -4,7 +4,7 @@ administrative du Bénin. Tout le cadrage est déjà fait, ne le refais pas.
 ## 1. Lis le cadrage avant toute chose
 
 ```
-~/Documents/Projets/Elodias/labo/benin-geo/PROMPT-TAKIENTA.md
+docs/cadrage/PROMPT-TAKIENTA.md
 ```
 
 Lis-le **en entier** avant de proposer quoi que ce soit. Il contient le
