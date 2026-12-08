@@ -10,7 +10,8 @@ from ._types import Arrondissement, CalquePoles, Commune, Departement, Pole, Sou
 
 def _departement(d: Dict[str, Any]) -> Departement:
     return Departement(id=d["id"], nom=d["nom"], tri=d["tri"], source=d["source"], releve_le=d["releveLe"],
-                       confiance=d["confiance"], alias=tuple(d.get("alias", ())))
+                       confiance=d["confiance"], chef_lieu=d["chefLieu"], chef_lieu_source=d["chefLieuSource"],
+                       alias=tuple(d.get("alias", ())))
 
 
 def _commune(d: Dict[str, Any]) -> Commune:

@@ -74,6 +74,15 @@
       "minLength": 1,
       "description": "Libellé tel qu'imprimé dans la loi (majuscules sans accents), pour les arrondissements."
     },
+    "chefLieu": {
+      "type": "string",
+      "pattern": "^BJ-[A-Z]{2}-[A-Z]{2,4}$",
+      "description": "Départements : identifiant de la commune où se trouve la localité chef-lieu désignée par décret (localité du même nom)."
+    },
+    "chefLieuSource": {
+      "type": "string",
+      "description": "Identifiant, dans data/sources.json, du texte qui fixe le chef-lieu (il peut différer de source)."
+    },
     "graphie": {
       "enum": [
         "attestee",

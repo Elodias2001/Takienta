@@ -25,6 +25,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_DEPARTEMENTS = "loi-2021-14"   # article 4 (la loi 97-028 est abrogée par son article 562)
 SOURCE_COMMUNES = "loi-2021-14"       # article 5
 SOURCE_POLES = "cm-2026-10-07"        # compte rendu du Conseil des ministres, point I-1
+SOURCE_CHEFS_LIEUX = "decret-2016-397"  # chefs-lieux des départements (article 1er) ; aucun texte pour les autres niveaux
 SOURCE_ARRONDISSEMENTS = "loi-2013-05"  # unités administratives maintenues par l'article 562 de la loi 2021-14
 # Ordre d'affichage des pôles, inchangé depuis le premier calque. Aucun texte ne fixe de chef-lieu de pôle.
 ORDRE_POLES = ["Nord-Ouest", "Nord-Est", "Centre", "Sud-Ouest", "Sud-Est", "Grand-Nokoué"]
@@ -52,7 +53,7 @@ def construire():
     loi = lire("data", "sources", "loi-2021-14-communes.json")
     entree_poles = lire("data", "sources", "cm-2026-10-07-poles.json")
     registre = lire("data", "sources.json")["sources"]
-    for s in (SOURCE_DEPARTEMENTS, SOURCE_COMMUNES, SOURCE_POLES):
+    for s in (SOURCE_DEPARTEMENTS, SOURCE_COMMUNES, SOURCE_POLES, SOURCE_CHEFS_LIEUX):
         if s not in registre:
             raise SystemExit("source absente du registre : " + s)
 
@@ -130,6 +131,20 @@ def construire():
     communes = sorted((entite(i, nom_commune[i["id"]], SOURCE_COMMUNES, registre[SOURCE_COMMUNES]["confiance"],
                               releve_communes, alias_de(i, nom_commune[i["id"]]))
                        for i in snap["identifiants"] if i["type"] == "commune"), key=lambda e: (e["parent"], e["tri"]))
+
+    # Chefs-lieux des départements : la localité désignée par le décret 2016-397, rattachée à la commune du même
+    # département qui porte son nom (nom en vigueur, nom au figeage ou alias). Correspondance unique exigée.
+    decret = lire("data", "sources", "decret-2016-397-chefs-lieux.json")["chefsLieux"]
+    if {cle(d) for d in decret} != set(ids_deps_par_cle):
+        raise SystemExit("départements du décret 2016-397 différents de l'instantané")
+    for d in departements:
+        localite = next(v for k, v in decret.items() if ids_deps_par_cle[cle(k)] == d["id"])
+        trouve = [c["id"] for c in communes if c["parent"] == d["id"]
+                  and cle(localite) in {cle(f) for f in (c["nom"], ids_par_id[c["id"]]["nom"], *c.get("alias", ()))}]
+        if len(trouve) != 1:
+            raise SystemExit("chef-lieu du décret 2016-397 sans commune unique : %s (%s)" % (localite, d["nom"]))
+        d["chefLieu"] = trouve[0]
+        d["chefLieuSource"] = SOURCE_CHEFS_LIEUX
 
     # Arrondissements : la liste de l'annexe de la loi 2013-05, avec les identifiants de l'instantané.
     if SOURCE_ARRONDISSEMENTS not in registre:

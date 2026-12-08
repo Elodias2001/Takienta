@@ -74,6 +74,21 @@ class Integrite(unittest.TestCase):
             reel.setdefault(noms_dep[c["parent"]], set()).add(c["nom"])
         self.assertEqual(reel, {d: set(n) for d, n in loi.items()})
 
+    def test_chefs_lieux_du_decret_2016_397(self):
+        """Chaque département a le chef-lieu du décret : une commune à lui, qui porte le nom de la localité désignée."""
+        m = charger_pipeline()
+        decret = lire("data", "sources", "decret-2016-397-chefs-lieux.json")["chefsLieux"]
+        noms_dep = {d["id"]: d["nom"] for d in DEPS}
+        communes = {c["id"]: c for c in COMMUNES}
+        self.assertEqual(sorted(decret), sorted(noms_dep.values()))
+        for d in DEPS:
+            self.assertEqual(d["chefLieuSource"], "decret-2016-397")
+            self.assertIn(d["chefLieuSource"], REGISTRE)
+            c = communes[d["chefLieu"]]
+            self.assertEqual(c["parent"], d["id"])
+            formes = {m.cle(f) for f in (c["nom"], FIGES_PAR_ID[c["id"]]["nom"], *c.get("alias", []))}
+            self.assertIn(m.cle(decret[d["nom"]]), formes, d["id"])
+
     def test_tri_stable(self):
         for liste in (DEPS, [c for c in COMMUNES if c["parent"] == "BJ-ZO"]):
             self.assertEqual([e["tri"] for e in liste], sorted(e["tri"] for e in liste))

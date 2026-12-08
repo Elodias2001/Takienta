@@ -40,6 +40,10 @@ Ce que porte un enregistrement, et comment lire les niveaux de confiance. La rè
 
 Un article de presse n'est jamais une source : il dit où chercher, pas quoi écrire.
 
+## Les chefs-lieux
+
+Chaque département porte un champ `chefLieu` : l'identifiant de la commune où se trouve la localité chef-lieu désignée par le décret n°2016-397 du 7 juillet 2016 (elle porte le nom de la commune). Le champ `chefLieuSource` cite ce décret, car le département lui-même vient de la loi n°2021-14. Les communes et les arrondissements n'ont pas de chef-lieu dans les données : la loi n°2021-14 (article 25) prévoit un décret qui n'a pas été trouvé. Les pôles non plus : aucun texte n'en fixe.
+
 ## Les noms des communes
 
 Le nom affiché est celui de l'article 5 de la loi n°2021-14 portant code de l'administration territoriale, le texte le plus récent. Quelques communes y sont écrites autrement qu'à la création des identifiants (par exemple Ouassa-Péhunco, autrefois Péhunco, ou Sèmè-Podji, autrefois Sèmè-Kpodji). Leur identifiant ne change jamais : l'ancien nom passe dans `alias`, et `chercher` trouve la commune par l'un ou l'autre. La page de provenance du site en donne la liste complète.

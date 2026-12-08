@@ -45,6 +45,8 @@ export const donnees = {
     poles: distinct(calque.poles, "confiance"),
   },
   arrondissementsProvisoires: arrondissements.every((a) => a.provisoire === true),
+  // Chefs-lieux de département : nom de la commune, pour l'affichage (décret n°2016-397).
+  chefsLieux: departements.map((d) => ({ departement: d.nom, commune: communes.find((c) => c.id === d.chefLieu).nom, source: d.chefLieuSource })),
   aucunChefLieuDePole: calque.poles.every((p) => p.chefLieu === null),
   // Communes dont la loi n°2021-14 écrit le nom autrement qu'à la création des identifiants : l'ancien nom reste un alias.
   renommees: communes.filter((c) => c.nom !== figes.get(c.id)).map((c) => ({ id: c.id, nom: c.nom, ancien: figes.get(c.id) })),

@@ -7,7 +7,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-AL-KAN",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-AK",
@@ -17,7 +19,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-AK-NAT",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-AQ",
@@ -27,7 +31,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-AQ-ALL",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-BO",
@@ -37,7 +43,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-BO-PAR",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-CO",
@@ -47,7 +55,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-CO-DAS",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-KO",
@@ -57,7 +67,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-KO-APL",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-DO",
@@ -67,7 +79,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-DO-DJO",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-LI",
@@ -77,7 +91,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-LI-COT",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-MO",
@@ -87,7 +103,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-MO-LOK",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-OU",
@@ -97,7 +115,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-OU-POR",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-PL",
@@ -107,7 +127,9 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-PL-POB",
+    "chefLieuSource": "decret-2016-397"
   },
   {
     "id": "BJ-ZO",
@@ -117,6 +139,8 @@
     "parent": null,
     "source": "loi-2021-14",
     "releveLe": "2026-12-08",
-    "confiance": "officielle"
+    "confiance": "officielle",
+    "chefLieu": "BJ-ZO-ABO",
+    "chefLieuSource": "decret-2016-397"
   }
 ]

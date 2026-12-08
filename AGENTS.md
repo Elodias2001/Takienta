@@ -64,6 +64,9 @@ machine ne doit jamais apparaître. Avant un commit : `git var GIT_AUTHOR_IDENT`
   source. Confiance `officielle`, `provisoire: false`. Le texte ne fixe aucun chef-lieu :
   `chefLieu` vaut `null` partout. Les chefs-lieux de l'ancien communiqué venaient de la presse :
   ne pas les remettre sans un texte officiel.
+- **Chefs-lieux** : seuls les départements en ont un (`chefLieu`, `chefLieuSource`), d'après le décret
+  n°2016-397 du 7 juillet 2016 (archivé, extrait `data/sources/decret-2016-397-chefs-lieux.json`), ajouté le
+  2026-12-08 avec l'accord d'Elodias. Communes, arrondissements et pôles : aucun texte trouvé, donc rien.
 - **Arrondissements : 546, d'après l'annexe de la loi n°2013-05** (`data/sources/loi-2013-05.pdf`,
   article 14), état de 2013. La loi n°2021-14 (article 562) maintient ces unités telles que
   modifiées par la loi n°2015-01, qui remplace l'annexe. La seule copie trouvée de l'annexe de

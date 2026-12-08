@@ -121,6 +121,23 @@
       "extrait": "data/sources/cm-2026-10-07-poles.json",
       "confiance": "officielle",
       "note": "Décision du Conseil des ministres, publiée par le Secrétariat général du Gouvernement : six pôles et leur composition commune par commune (pages 1 et 2, relevées à l'image). Ce n'est pas un décret, et aucun décret n'a été retrouvé. Le texte ne fixe aucun chef-lieu ni siège. Les Délégués généraux des pôles sont nommés par le compte rendu du 2 décembre 2026."
+    },
+    "decret-2016-397": {
+      "intitule": "Décret n°2016-397 du 7 juillet 2016 portant fixation des chefs-lieux des départements de la République du Bénin",
+      "editeur": "Secrétariat général du Gouvernement du Bénin",
+      "nature": "decret",
+      "datePublication": "2016-07-07",
+      "url": "https://sgg.gouv.bj/doc/decret-2016-397/download",
+      "urlsComplementaires": [
+        "https://faolex.fao.org/docs/pdf/Ben168766.pdf",
+        "https://courconstitutionnelle.bj/files/decisions/DCC17-094_17_avril_2017.pdf"
+      ],
+      "dateReleve": "2026-12-08",
+      "sha256": "9c12b1098ea64cbe0c251ce8b296e78f92e345b5370bdcfe7e9f900a0e07b713",
+      "archive": "data/sources/decret-2016-397.pdf",
+      "extrait": "data/sources/decret-2016-397-chefs-lieux.json",
+      "confiance": "officielle",
+      "note": "Scan de 2 pages signé par le Président de la République, pris après le Conseil des ministres du 22 juin 2016 sur le fondement de la loi n°97-028. L'article 1er désigne une localité chef-lieu pour chacun des 12 départements (relevé à l'image). La loi n°2021-14 (article 6) renvoie toujours à un décret pris en Conseil des ministres ; aucun décret plus récent n'a été trouvé. La Cour constitutionnelle, saisie d'un recours contre ce décret, s'est déclarée incompétente (DCC 17-094, deuxième adresse complémentaire) : il n'a pas été annulé par cette voie. La publication au Journal officiel n'a pas été vérifiée. Aucun texte ne fixe les chefs-lieux des communes, des arrondissements ni des pôles."
     }
   }
 }

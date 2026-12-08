@@ -205,6 +205,13 @@ describe("cohérence des faits publiés", () => {
     expect(texte).toContain("Conseil des ministres du 7 octobre 2026");
   });
 
+  it("liste le chef-lieu de chaque département avec son décret, et dit pourquoi les autres niveaux n'en ont pas", () => {
+    const texte = visible(pages.provenance);
+    expect(donnees.chefsLieux).toHaveLength(donnees.compte.departements);
+    for (const c of donnees.chefsLieux) expect(pages.provenance).toContain(`<td>${c.departement}</td><td>${c.commune}</td>`);
+    for (const m of ["décret n°2016-397", "article 25", "aucun texte"]) expect(texte).toContain(m);
+  });
+
   it("donne la raison de chaque nom changé et garde l'ancien en alias", () => {
     const texte = visible(pages.provenance);
     expect(donnees.renommees.length).toBeGreaterThan(0);

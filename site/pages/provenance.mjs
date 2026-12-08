@@ -69,7 +69,7 @@ const badge = (c) => `<span class="badge ${esc(c)}">${esc(c === "derivee" ? "dé
 
 const niveaux = [
   { niveau: "Départements", n: compte.departements, conf: confiance.departements, source: "loi-2021-14",
-    statut: "Fixés par l'article 4 de la loi n°2021-14 du 20 décembre 2021 portant code de l'administration territoriale, le texte le plus récent. Elle abroge la loi n°97-028, qui les avait créés. Leurs codes sont ceux de la norme ISO 3166-2:BJ." },
+    statut: "Fixés par l'article 4 de la loi n°2021-14 du 20 décembre 2021 portant code de l'administration territoriale, le texte le plus récent. Elle abroge la loi n°97-028, qui les avait créés. Leurs codes sont ceux de la norme ISO 3166-2:BJ. Leurs chefs-lieux sont fixés par le décret n°2016-397 du 7 juillet 2016." },
   { niveau: "Communes", n: compte.communes, conf: confiance.communes, source: "loi-2021-14",
     statut: `L'article 5 de la loi n°2021-14 nomme les 77 communes, par département. Le nom affiché est celui de cette loi : ${donnees.renommees.length} communes y sont écrites autrement qu'avant, et leur ancien nom reste un alias, donc toujours trouvable. Les libellés en majuscules de la loi n°2013-05 sont aussi gardés comme alias.` },
   { niveau: "Arrondissements", n: compte.arrondissements, conf: confiance.arrondissements, source: "loi-2013-05", provisoire: donnees.arrondissementsProvisoires,
@@ -140,6 +140,21 @@ const corps = `<div class="wrap">
         </article>`).join("\n        ")}
       </div>
     </div>
+  </section>
+
+  <section class="section" aria-labelledby="chefs-lieux">
+    <h2 id="chefs-lieux">Les chefs-lieux</h2>
+    <p>Le décret n°2016-397 du 7 juillet 2016 désigne une localité chef-lieu pour chacun des ${donnees.chefsLieux.length} départements. La loi n°2021-14
+      (article 6) renvoie toujours à un décret, et aucun texte plus récent n'a été trouvé. Le champ <code>chefLieu</code> donne la commune où se
+      trouve cette localité, qui porte le même nom.</p>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Département</th><th scope="col">Chef-lieu</th></tr></thead>
+      <tbody>
+      ${donnees.chefsLieux.map((c) => `<tr><td>${esc(c.departement)}</td><td>${esc(c.commune)}</td></tr>`).join("\n      ")}
+      </tbody>
+    </table></div>
+    <p>Pour les communes et les arrondissements, la loi n°2021-14 (article 25) prévoit un décret qui n'a pas été trouvé. Pour les pôles, aucun texte
+      ne fixe de chef-lieu. Ces valeurs ne sont donc pas dans les données.</p>
   </section>
 
   <section class="section" aria-labelledby="noms">
