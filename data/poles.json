@@ -1,15 +1,14 @@
 {
   "schemaVersion": 1,
   "calque": "poles",
-  "effectifAu": "2026-09-23",
-  "provisoire": true,
+  "effectifAu": "2026-10-07",
+  "provisoire": false,
   "poles": [
     {
       "id": "PO-NO",
       "nom": "Nord-Ouest",
-      "chefLieu": "BJ-AK-NAT",
+      "chefLieu": null,
       "communes": [
-        "BJ-AK-NAT",
         "BJ-DO-BAS",
         "BJ-AK-BOU",
         "BJ-AK-COB",
@@ -18,20 +17,20 @@
         "BJ-AK-KER",
         "BJ-AK-KOU",
         "BJ-AK-MAT",
+        "BJ-AK-NAT",
         "BJ-DO-OUA",
         "BJ-AK-PEH",
         "BJ-AK-TAN",
         "BJ-AK-TOU"
       ],
-      "source": "communique-marina-2026-09-23",
-      "confiance": "provisoire"
+      "source": "cm-2026-10-07",
+      "confiance": "officielle"
     },
     {
       "id": "PO-NE",
       "nom": "Nord-Est",
-      "chefLieu": "BJ-BO-PAR",
+      "chefLieu": null,
       "communes": [
-        "BJ-BO-PAR",
         "BJ-AL-BAN",
         "BJ-BO-BEM",
         "BJ-AL-GOG",
@@ -41,18 +40,19 @@
         "BJ-AL-MAL",
         "BJ-BO-NDA",
         "BJ-BO-NIK",
+        "BJ-BO-PAR",
         "BJ-BO-PER",
         "BJ-AL-SEG",
         "BJ-BO-SIN",
         "BJ-BO-TCH"
       ],
-      "source": "communique-marina-2026-09-23",
-      "confiance": "provisoire"
+      "source": "cm-2026-10-07",
+      "confiance": "officielle"
     },
     {
       "id": "PO-CE",
       "nom": "Centre",
-      "chefLieu": "BJ-ZO-ABO",
+      "chefLieu": null,
       "communes": [
         "BJ-ZO-ABO",
         "BJ-ZO-AGB",
@@ -70,15 +70,14 @@
         "BJ-ZO-ZAG",
         "BJ-ZO-ZOG"
       ],
-      "source": "communique-marina-2026-09-23",
-      "confiance": "provisoire"
+      "source": "cm-2026-10-07",
+      "confiance": "officielle"
     },
     {
       "id": "PO-SO",
       "nom": "Sud-Ouest",
-      "chefLieu": "BJ-MO-LOK",
+      "chefLieu": null,
       "communes": [
-        "BJ-MO-LOK",
         "BJ-AQ-ALL",
         "BJ-KO-APL",
         "BJ-MO-ATH",
@@ -91,21 +90,21 @@
         "BJ-KO-KLO",
         "BJ-AQ-KPO",
         "BJ-KO-LAL",
+        "BJ-MO-LOK",
         "BJ-AQ-SOA",
         "BJ-AQ-TOF",
         "BJ-AQ-TOR",
         "BJ-KO-TOV",
         "BJ-AQ-ZE"
       ],
-      "source": "communique-marina-2026-09-23",
-      "confiance": "provisoire"
+      "source": "cm-2026-10-07",
+      "confiance": "officielle"
     },
     {
       "id": "PO-SE",
       "nom": "Sud-Est",
-      "chefLieu": "BJ-PL-POB",
+      "chefLieu": null,
       "communes": [
-        "BJ-PL-POB",
         "BJ-PL-ADJ",
         "BJ-OU-ADJA",
         "BJ-OU-ADJO",
@@ -116,10 +115,11 @@
         "BJ-OU-DAN",
         "BJ-PL-IFA",
         "BJ-PL-KET",
+        "BJ-PL-POB",
         "BJ-PL-SAK"
       ],
-      "source": "communique-marina-2026-09-23",
-      "confiance": "provisoire"
+      "source": "cm-2026-10-07",
+      "confiance": "officielle"
     },
     {
       "id": "PO-GN",
@@ -132,8 +132,8 @@
         "BJ-OU-POR",
         "BJ-OU-SEM"
       ],
-      "source": "communique-marina-2026-09-23",
-      "confiance": "provisoire"
+      "source": "cm-2026-10-07",
+      "confiance": "officielle"
     }
   ]
 }

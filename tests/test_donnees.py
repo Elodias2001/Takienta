@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Tests de données. Les valeurs attendues sont celles du cadrage : on ne les ajuste jamais
 pour faire passer un test, on cherche pourquoi le compte ne tombe pas juste."""
-import ast, importlib.util, json, os, unittest
+import importlib.util, json, os, unittest
 from jsonschema import Draft202012Validator
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +24,7 @@ COMMUNES = lire("data", "communes.json")
 POLES = lire("data", "poles.json")
 REGISTRE = lire("data", "sources.json")["sources"]
 FIGES = lire("data", "identifiants.snapshot.json")["identifiants"]
+FIGES_PAR_ID = {i["id"]: i for i in FIGES}
 
 class Comptes(unittest.TestCase):
     def test_12_departements_77_communes(self):
@@ -54,9 +55,24 @@ class Integrite(unittest.TestCase):
             self.assertEqual(e["confiance"], REGISTRE[e["source"]]["confiance"] if e["type"] == "commune" else "officielle")
 
     def test_aucun_identifiant_fige_ne_disparait_ni_ne_change(self):
-        reel = {e["id"]: (e["nom"], e["parent"]) for e in DEPS + COMMUNES}
+        """L'identifiant et le parent ne changent jamais. Un nom changé par la loi 2021-14 garde l'ancien en alias."""
+        reel = {e["id"]: e for e in DEPS + COMMUNES}
         for i in FIGES:
-            self.assertEqual(reel.get(i["id"]), (i["nom"], i["parent"]), i["id"])
+            e = reel.get(i["id"])
+            self.assertIsNotNone(e, i["id"])
+            self.assertEqual(e["parent"], i["parent"], i["id"])
+            if e["nom"] != i["nom"]:
+                self.assertIn(i["nom"], e.get("alias", []), i["id"])
+
+    def test_noms_de_la_loi_2021_14(self):
+        """Chaque nom affiché est celui des articles 4 et 5 de la loi 2021-14, dans le bon département."""
+        loi = lire("data", "sources", "loi-2021-14-communes.json")["departements"]
+        noms_dep = {d["id"]: d["nom"] for d in DEPS}
+        self.assertEqual(sorted(noms_dep.values()), sorted(loi))
+        reel = {}
+        for c in COMMUNES:
+            reel.setdefault(noms_dep[c["parent"]], set()).add(c["nom"])
+        self.assertEqual(reel, {d: set(n) for d, n in loi.items()})
 
     def test_tri_stable(self):
         for liste in (DEPS, [c for c in COMMUNES if c["parent"] == "BJ-ZO"]):
@@ -87,26 +103,29 @@ class Poles(unittest.TestCase):
         self.assertEqual(len(toutes), 77)
         self.assertEqual(set(toutes), {c["id"] for c in COMMUNES})
 
-    def test_ordre_identique_a_la_liste_recoupee(self):
-        """Chef-lieu en tête, reste alphabétique, Les Aguégués à A, Za-Kpota avant Zagnanado."""
-        arbre = ast.parse(open(os.path.join(RACINE, "scripts", "verif-poles.py"), encoding="utf-8").read())
-        liste = next(ast.literal_eval(n.value) for n in arbre.body
-                     if isinstance(n, ast.Assign) and n.targets[0].id == "POLES")
-        noms = {c["id"]: c["nom"] for c in COMMUNES}
+    def test_composition_identique_au_compte_rendu(self):
+        """Mêmes communes que l'extrait du compte rendu du 7 octobre 2026, pôle par pôle, rangées par le champ tri.
+        Les graphies du compte rendu (Péhunco, Zè, Sèmè-Kpodji...) se retrouvent par le nom ou un alias."""
+        m = charger_pipeline()
+        cr = lire("data", "sources", "cm-2026-10-07-poles.json")["poles"]
+        formes = {}
+        for c, f in zip(COMMUNES, (FIGES_PAR_ID[c["id"]] for c in COMMUNES)):
+            for n in {c["nom"], f["nom"], *c.get("alias", [])}:
+                formes.setdefault(m.cle(n), set()).add(c["id"])
+        tri = {c["id"]: c["tri"] for c in COMMUNES}
         for p in POLES["poles"]:
-            nom_pole = {"PO-NO": "Nord-Ouest", "PO-NE": "Nord-Est", "PO-CE": "Centre", "PO-SO": "Sud-Ouest", "PO-SE": "Sud-Est", "PO-GN": "Grand-Nokoué"}[p["id"]]
-            self.assertEqual([noms[c] for c in p["communes"]], liste[nom_pole], p["id"])
+            attendu = [next(iter(formes[m.cle(n)])) for n in cr[p["nom"]]]
+            self.assertTrue(all(len(formes[m.cle(n)]) == 1 for n in cr[p["nom"]]), p["id"])
+            self.assertEqual(p["communes"], sorted(attendu, key=tri.get), p["id"])
 
-    def test_chef_lieu_en_tete_et_grand_nokoue_sans_chef_lieu(self):
-        for p in POLES["poles"]:
-            if p["id"] == "PO-GN":
-                self.assertIsNone(p["chefLieu"])
-            else:
-                self.assertEqual(p["communes"][0], p["chefLieu"])
+    def test_aucun_chef_lieu_sans_texte(self):
+        """Le compte rendu ne fixe aucun chef-lieu : on n'en écrit aucun."""
+        self.assertTrue(all(p["chefLieu"] is None for p in POLES["poles"]))
 
-    def test_calque_provisoire_tant_qu_aucun_decret(self):
-        self.assertTrue(POLES["provisoire"])
-        self.assertTrue(all(p["confiance"] == "provisoire" for p in POLES["poles"]))
+    def test_calque_officiel_date_du_compte_rendu(self):
+        self.assertEqual(POLES["effectifAu"], "2026-10-07")
+        self.assertFalse(POLES["provisoire"])
+        self.assertTrue(all(p["source"] == "cm-2026-10-07" and p["confiance"] == "officielle" for p in POLES["poles"]))
 
 class Pipeline(unittest.TestCase):
     def test_sortie_reproductible(self):

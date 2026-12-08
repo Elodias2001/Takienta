@@ -64,7 +64,7 @@ export const VIGNETTES = {
     surtitre: "Carte",
     lignes: ["Les 77 communes,", "rangées par pôle."],
     accent: 1,
-    mono: "Contours publics · pôles provisoires",
+    mono: "Contours publics · pôles du 7 octobre 2026",
     carte: true,
     alt: "Vignette Takienta : la carte des 77 communes du Bénin rangées par pôle de développement.",
   },

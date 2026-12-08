@@ -68,14 +68,14 @@ const style = `
 const badge = (c) => `<span class="badge ${esc(c)}">${esc(c === "derivee" ? "dérivée" : c)}</span>`;
 
 const niveaux = [
-  { niveau: "Départements", n: compte.departements, conf: confiance.departements, source: "loi-97-028",
-    statut: "Fixés par la loi n°97-028 du 15 janvier 1999, article 6. Leurs codes sont ceux de la norme ISO 3166-2:BJ." },
-  { niveau: "Communes", n: compte.communes, conf: confiance.communes, source: "loi-2013-05",
-    statut: "L'annexe de la loi n°2013-05 nomme les 77 communes, rangées par département. Elle imprime les noms sans accents : le nom usuel suit la liste des pôles, et les libellés de la loi qui en diffèrent sont gardés comme alias." },
+  { niveau: "Départements", n: compte.departements, conf: confiance.departements, source: "loi-2021-14",
+    statut: "Fixés par l'article 4 de la loi n°2021-14 du 20 décembre 2021 portant code de l'administration territoriale, le texte le plus récent. Elle abroge la loi n°97-028, qui les avait créés. Leurs codes sont ceux de la norme ISO 3166-2:BJ." },
+  { niveau: "Communes", n: compte.communes, conf: confiance.communes, source: "loi-2021-14",
+    statut: `L'article 5 de la loi n°2021-14 nomme les 77 communes, par département. Le nom affiché est celui de cette loi : ${donnees.renommees.length} communes y sont écrites autrement qu'avant, et leur ancien nom reste un alias, donc toujours trouvable. Les libellés en majuscules de la loi n°2013-05 sont aussi gardés comme alias.` },
   { niveau: "Arrondissements", n: compte.arrondissements, conf: confiance.arrondissements, source: "loi-2013-05", provisoire: donnees.arrondissementsProvisoires,
-    statut: "Annexe de la loi n°2013-05, état de 2013. Les modifications ultérieures n'ont pas été recherchées, d'où le statut provisoire." },
-  { niveau: "Pôles", n: compte.poles, conf: confiance.poles, source: "communique-marina-2026-09-23", provisoire: donnees.calquePoles.provisoire,
-    statut: `Présentés le 23 septembre 2026. Aucun décret retrouvé. La composition est recoupée : 77 communes, aucun doublon, aucun orphelin. Calque daté du ${esc(donnees.calquePoles.effectifAu)}.` },
+    statut: "La loi n°2021-14 (article 562) garde les unités administratives de la loi n°2013-05, telles que modifiées par la loi n°2015-01. Les données suivent encore l'annexe de 2013 : la seule copie trouvée de l'annexe de 2015 est incomplète, d'où le statut provisoire." },
+  { niveau: "Pôles", n: compte.poles, conf: confiance.poles, source: "cm-2026-10-07", provisoire: donnees.calquePoles.provisoire,
+    statut: `Créés par le Conseil des ministres du 7 octobre 2026, dont le compte rendu, publié par le Secrétariat général du Gouvernement, donne la composition commune par commune. C'est une décision officielle, pas un décret. Recoupement : 77 communes, aucun doublon, aucun orphelin. Calque daté du ${esc(donnees.calquePoles.effectifAu)}.` },
 ];
 
 const lignesNiveaux = niveaux
@@ -142,12 +142,27 @@ const corps = `<div class="wrap">
     </div>
   </section>
 
+  <section class="section" aria-labelledby="noms">
+    <h2 id="noms">Les noms des communes</h2>
+    <p>Le nom affiché est celui de l'article 5 de la loi n°2021-14, le texte le plus récent. ${donnees.renommees.length} communes y sont écrites
+      autrement qu'à la création des identifiants. Leur identifiant ne change pas, et l'ancien nom reste un alias : une recherche sur l'un
+      ou l'autre trouve la même commune.</p>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Identifiant</th><th scope="col">Nom de la loi n°2021-14</th><th scope="col">Ancien nom, gardé en alias</th></tr></thead>
+      <tbody>
+      ${donnees.renommees.map((r) => `<tr><td><code class="id">${esc(r.id)}</code></td><td>${esc(r.nom)}</td><td>${esc(r.ancien)}</td></tr>`).join("\n      ")}
+      </tbody>
+    </table></div>
+    <p>Le compte rendu du Conseil des ministres sur les pôles garde parfois l'ancienne graphie (Péhunco, Sèmè-Kpodji) : ses noms sont
+      rapprochés des communes par leur nom ou leur alias.</p>
+  </section>
+
   <section class="section" aria-labelledby="confiance">
     <h2 id="confiance">Trois niveaux de confiance</h2>
     <div class="table"><table>
       <thead><tr><th scope="col">Niveau</th><th scope="col">Ce que cela veut dire</th></tr></thead>
       <tbody>
-        <tr><th scope="row">${badge("officielle")}</th><td>La source est un texte de loi ou un décret, archivé dans le dépôt avec son empreinte SHA-256.</td></tr>
+        <tr><th scope="row">${badge("officielle")}</th><td>La source est un texte de loi, un décret ou une décision publiée par le Secrétariat général du Gouvernement, archivé dans le dépôt avec son empreinte SHA-256.</td></tr>
         <tr><th scope="row">${badge("derivee")}</th><td>La source est un document institutionnel ou un ouvrage qui n'est pas un texte légal. La donnée est recoupée, pas établie par la loi.</td></tr>
         <tr><th scope="row">${badge("provisoire")}</th><td>La source est un communiqué de presse, ou un état que rien ne confirme encore. Un article de presse n'est jamais une source : il dit où chercher, pas quoi écrire.</td></tr>
       </tbody>
@@ -182,10 +197,10 @@ const corps = `<div class="wrap">
   <section class="section inconnu" aria-labelledby="inconnu">
     <h2 id="inconnu">Ce que nous ne savons pas encore</h2>
     <ul>
-      <li><b>Les arrondissements après 2013.</b> L'article 16 de la loi n°2013-05 prévoit que tout changement se fait par la loi. Aucune loi postérieure n'a été recherchée.</li>
+      <li><b>Les arrondissements après 2013.</b> La loi n°2015-01 a remplacé l'annexe de la loi n°2013-05, et la loi n°2021-14 l'a maintenue. La seule copie trouvée de cette annexe de 2015 est incomplète : tant qu'on n'en a pas une entière, les arrondissements restent ceux de 2013.</li>
       <li><b>L'orthographe de ${compte.graphiesDeduites} noms d'arrondissement sur ${compte.arrondissements}.</b> La loi les imprime sans accents et rien dans ses pages ne les atteste : ils sont marqués <code>deduite-du-libelle</code>.</li>
-      <li><b>Les pôles.</b> Ils ont été présentés par communiqué le 23 septembre 2026. Aucun décret ni publication de l'INStaD ne les confirme à ce jour.</li>
-      <li><b>${donnees.grandNokoueSansChefLieu ? "Le chef-lieu du Grand-Nokoué." : "Aucun point."}</b>${donnees.grandNokoueSansChefLieu ? " La liste de presse en donne un, aucun texte officiel ne le désigne : la valeur est laissée vide." : ""}</li>
+      <li><b>Un décret des pôles.</b> Le compte rendu du Conseil des ministres fixe leur composition, mais aucun décret n'a été retrouvé.</li>
+      ${donnees.aucunChefLieuDePole ? `<li><b>Les chefs-lieux des pôles.</b> Le compte rendu n'en fixe aucun. Une liste diffusée par la presse en citait, mais un article de presse n'est pas une source : la valeur est laissée vide pour les ${compte.poles} pôles.</li>` : ""}
       <li><b>Un écart dans la loi elle-même.</b> L'annexe de la loi n°2013-05 annonce 517 villages pour l'Atacora, alors que ses communes en totalisent 519. L'écart est dans le texte, il ne touche pas le nombre d'arrondissements.</li>
       <li><b>Les portails officiels.</b> Le 28 septembre 2026, <code>instad.bj</code> répondait 503, <code>rgph5.instad.bj</code> répondait 403 et <code>data.gouv.bj</code> n'existait plus dans le DNS.</li>
     </ul>

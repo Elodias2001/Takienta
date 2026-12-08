@@ -197,9 +197,22 @@ describe("cohérence des faits publiés", () => {
 
   it("dit ce qui est provisoire et ce que l'on ignore", () => {
     const texte = visible(pages.provenance);
-    for (const m of ["provisoire", "après 2013", "Grand-Nokoué", "décret", "517 villages"]) expect(texte).toContain(m);
+    for (const m of ["provisoire", "après 2013", "2015-01", "décret", "chefs-lieux", "517 villages"]) expect(texte).toContain(m);
     expect(donnees.arrondissementsProvisoires).toBe(true);
-    expect(donnees.calquePoles.provisoire).toBe(true);
+    // Les pôles suivent le compte rendu du Conseil des ministres : officiels, sans chef-lieu, et la page le dit.
+    expect(donnees.calquePoles.provisoire).toBe(false);
+    expect(donnees.aucunChefLieuDePole).toBe(true);
+    expect(texte).toContain("Conseil des ministres du 7 octobre 2026");
+  });
+
+  it("donne la raison de chaque nom changé et garde l'ancien en alias", () => {
+    const texte = visible(pages.provenance);
+    expect(donnees.renommees.length).toBeGreaterThan(0);
+    for (const r of donnees.renommees) {
+      expect(pages.provenance).toContain(`<td>${r.nom}</td><td>${r.ancien}</td>`);
+      expect(donnees.communes.find((c) => c.id === r.id).alias).toContain(r.ancien);
+    }
+    expect(texte).toContain("article 5 de la loi n°2021-14");
   });
 
   it("l'empreinte attendue de la loi est celle du fichier archivé", () => {
@@ -553,11 +566,13 @@ describe("carte des communes et mode comparer", () => {
     for (const p of donnees.poles) expect(pages.carte).toContain(`.p-${p.id}{fill:`);
   });
 
-  it("la carte annonce que les pôles sont provisoires et chaque fiche de commune le répète", () => {
-    expect(visible(pages.carte)).toContain("Les pôles viennent d'un communiqué");
+  it("la carte cite la source des pôles, et le badge provisoire suit le calque", () => {
+    expect(visible(pages.carte)).toContain("compte rendu du Conseil des ministres du 7 octobre 2026");
     const fiches = pages.carte.match(/<div class="info" id="i-BJ-[^"]+">/g) ?? [];
     expect(fiches).toHaveLength(donnees.compte.communes);
-    expect((pages.carte.match(/<span class="badge provisoire">provisoire<\/span><br><code class="id">BJ-/g) ?? [])).toHaveLength(donnees.compte.communes);
+    const badges = (pages.carte.match(/<span class="badge provisoire">provisoire<\/span><br><code class="id">BJ-/g) ?? []).length;
+    expect(badges).toBe(donnees.calquePoles.provisoire ? donnees.compte.communes : 0);
+    expect(pages.carte).not.toContain("non confirmé");
   });
 
   it("chaque commune a une règle de survol sur la carte et deux règles de choix sur la page comparer", () => {

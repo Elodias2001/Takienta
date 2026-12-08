@@ -39,8 +39,8 @@ Pour une commune ou un arrondissement, `hierarchie` donne le pôle. Pour un dép
 | Saisie | Résultat |
 |---|---|
 | `abomey calavi`, `Abomey-Calavi`, `abomeycalavi` | Abomey-Calavi |
-| `sèmè`, `seme`, `Sèmè-Kpodji` | Sèmè-Kpodji |
-| `seme podji` | Sèmè-Kpodji, parce que « SEME-PODJI » est une variante relevée dans les sources |
+| `sèmè`, `seme`, `Sèmè-Podji` | Sèmè-Podji |
+| `seme kpodji`, `Sèmè-Kpodji` | Sèmè-Podji, parce que Sèmè-Kpodji est l'ancien nom, gardé en alias |
 | `ndali`, `N'Dali` | N'Dali |
 | `seme pdji` | rien |
 

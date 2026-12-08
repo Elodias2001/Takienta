@@ -11,7 +11,7 @@
       "sha256": "7380362e3f8abe679f26bbeda9bee193ceceb9f5a7617ccff7bb3919ebc520f1",
       "archive": "data/sources/loi-97-028.pdf",
       "confiance": "officielle",
-      "note": "L'article 6 découpe le territoire en douze départements et les nomme. Le texte ne liste ni les communes ni les arrondissements."
+      "note": "L'article 6 découpe le territoire en douze départements et les nomme. Le texte ne liste ni les communes ni les arrondissements. Abrogée par la loi n°2021-14 (article 562) : elle ne fonde plus les départements depuis le 2026-12-08, et reste au registre pour l'historique."
     },
     "loi-2013-05": {
       "intitule": "Loi n°2013-05 du 27 mai 2013 portant création, organisation, attributions et fonctionnement des unités administratives locales en République du Bénin, avec son annexe « Liste des unités administratives locales (5290 villages et quartiers de ville) »",
@@ -26,7 +26,7 @@
       "sha256": "4a894836aaa60045e39711faaadb55c8555874ad0258950b416392ac75c2eb00",
       "archive": "data/sources/loi-2013-05.pdf",
       "confiance": "officielle",
-      "note": "Scan de 193 pages, identique octet pour octet au fichier téléchargé sur sgg.gouv.bj le 2026-10-07. L'article 14 annexe à la loi la liste des arrondissements avec leur commune d'appartenance et les villages ou quartiers qui les composent. L'annexe range les communes par département et nomme les 77 communes du Bénin : elle fonde la liste des communes comme celle des arrondissements. Elle imprime les noms en majuscules sans accents, d'où les alias et le champ libelleLoi. Texte adopté le 15 février 2013 et promulgué le 27 mai 2013 : il décrit l'état de 2013. Les modifications ultérieures éventuelles (article 16 : tout changement est fixé par la loi) n'ont pas été recherchées. Le scan est océrisé avec des erreurs de chiffres : les nombres de villages se lisent sur la transcription ci-dessous, recoupée avec lui."
+      "note": "Scan de 193 pages, identique octet pour octet au fichier téléchargé sur sgg.gouv.bj le 2026-10-07. L'article 14 annexe à la loi la liste des arrondissements avec leur commune d'appartenance et les villages ou quartiers qui les composent. L'annexe range les communes par département et nomme les 77 communes du Bénin : elle a fondé la liste des communes jusqu'au 2026-12-08 et fonde toujours celle des arrondissements. Elle imprime les noms en majuscules sans accents, d'où les alias et le champ libelleLoi. Texte adopté le 15 février 2013 et promulgué le 27 mai 2013 : il décrit l'état de 2013. Les modifications ultérieures éventuelles (article 16 : tout changement est fixé par la loi) n'ont pas été recherchées. Le scan est océrisé avec des erreurs de chiffres : les nombres de villages se lisent sur la transcription ci-dessous, recoupée avec lui. La loi n°2021-14 (article 562) maintient ses dispositions fixant les unités administratives, telles que modifiées par la loi n°2015-01 du 6 mars 2015, qui remplace l'annexe. Cette annexe de 2015 n'est pas encore intégrée : la seule copie trouvée est incomplète. Les communes sont fondées sur la loi 2021-14 depuis le 2026-12-08."
     },
     "annexe-loi-2013-05-transcription": {
       "intitule": "Décentralisation au Bénin : voici l'intégralité des 5290 villages et quartiers créés par l'Assemblée (transcription numérique de l'annexe de la loi 2013-05)",
@@ -79,7 +79,7 @@
       "sha256": null,
       "archive": null,
       "confiance": "provisoire",
-      "note": "Aucun décret ni publication de l'INStaD retrouvé. Liste recoupée en interne (77 communes, aucun doublon ni orphelin face aux 12 départements) : voir data/poles/poles-2026-09-23.json et scripts/verif-poles.py."
+      "note": "Remplacé le 2026-12-08 par le compte rendu officiel du Conseil des ministres du 7 octobre 2026 (cm-2026-10-07), dont la composition est identique. Reste au registre pour l'historique."
     },
     "iso-3166-2-bj": {
       "intitule": "ISO 3166-2:BJ, codes des subdivisions du Bénin",
@@ -92,6 +92,35 @@
       "archive": null,
       "confiance": "derivee",
       "note": "Source des codes de départements. Consultée par relais (Wikipédia, liste RDF de l'OMG), la norme elle-même n'a pas pu être lue. Dernier changement relevé : graphie de Atakora et Couffo, 2015-11-27."
+    },
+    "loi-2021-14": {
+      "intitule": "Loi n°2021-14 du 20 décembre 2021 portant code de l'administration territoriale en République du Bénin",
+      "editeur": "Secrétariat général du Gouvernement du Bénin",
+      "nature": "loi",
+      "datePublication": "2021-12-20",
+      "url": "https://sgg.gouv.bj/doc/loi-2021-14/download",
+      "urlsComplementaires": [
+        "https://sgg.gouv.bj/doc/loi-2021-14/"
+      ],
+      "dateReleve": "2026-12-08",
+      "sha256": "819796a1ca25f2b7a2232fd707f63a03c084a9c983e9339b2a5c14b9c8bf4f81",
+      "archive": "data/sources/loi-2021-14.pdf",
+      "extrait": "data/sources/loi-2021-14-communes.json",
+      "confiance": "officielle",
+      "note": "Texte le plus récent sur l'organisation territoriale. Article 4 : les 12 départements. Article 5 : les 77 communes, par département (page 3, relevée à l'image). Article 562 : abroge les lois 97-028 et 2013-05 modifiée par la loi 2015-01, « à l'exception des dispositions fixant les unités administratives » : les arrondissements restent ceux de la loi 2013-05 modifiée par la loi 2015-01. Article 25 : les chefs-lieux de commune et d'arrondissement sont fixés par décret. Article 565 : entrée en vigueur 60 jours après la promulgation."
+    },
+    "cm-2026-10-07": {
+      "intitule": "Compte rendu du Conseil des ministres du 7 octobre 2026 (n°12/2026/PR/SGG/CM/OJ/ORD), point I-1 « Création et organisation des pôles de développement territorial »",
+      "editeur": "Secrétariat général du Gouvernement du Bénin",
+      "nature": "publication-officielle",
+      "datePublication": "2026-10-07",
+      "url": "https://sgg.gouv.bj/cm/2026-10-07/download",
+      "dateReleve": "2026-12-08",
+      "sha256": "1ae21ddb6465de528db3cc6a2848eb1eec812e7631b1ebd442a5ba9b5b886bde",
+      "archive": "data/sources/cm-2026-10-07.pdf",
+      "extrait": "data/sources/cm-2026-10-07-poles.json",
+      "confiance": "officielle",
+      "note": "Décision du Conseil des ministres, publiée par le Secrétariat général du Gouvernement : six pôles et leur composition commune par commune (pages 1 et 2, relevées à l'image). Ce n'est pas un décret, et aucun décret n'a été retrouvé. Le texte ne fixe aucun chef-lieu ni siège. Les Délégués généraux des pôles sont nommés par le compte rendu du 2 décembre 2026."
     }
   }
 }

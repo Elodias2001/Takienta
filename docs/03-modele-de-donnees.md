@@ -34,15 +34,19 @@ Ce que porte un enregistrement, et comment lire les niveaux de confiance. La rè
 
 ## Les trois niveaux de confiance
 
-- **`officielle`** : la source est un texte de loi ou un décret, archivé dans le dépôt avec son empreinte SHA-256.
+- **`officielle`** : la source est un texte de loi, un décret ou une décision publiée par le Secrétariat général du Gouvernement, archivé dans le dépôt avec son empreinte SHA-256.
 - **`derivee`** : la source est un document institutionnel ou un ouvrage qui n'est pas un texte légal. La donnée est recoupée mais pas établie par la loi.
 - **`provisoire`** : la source est un communiqué de presse, ou un état que rien ne confirme encore.
 
 Un article de presse n'est jamais une source : il dit où chercher, pas quoi écrire.
 
+## Les noms des communes
+
+Le nom affiché est celui de l'article 5 de la loi n°2021-14 portant code de l'administration territoriale, le texte le plus récent. Quelques communes y sont écrites autrement qu'à la création des identifiants (par exemple Ouassa-Péhunco, autrefois Péhunco, ou Sèmè-Podji, autrefois Sèmè-Kpodji). Leur identifiant ne change jamais : l'ancien nom passe dans `alias`, et `chercher` trouve la commune par l'un ou l'autre. La page de provenance du site en donne la liste complète.
+
 ## Les arrondissements
 
-Leur liste vient de l'annexe de la loi n°2013-05, donc de l'état de 2013. Les lois postérieures n'ont pas été recherchées : le niveau est marqué `provisoire: true`.
+Leur liste vient de l'annexe de la loi n°2013-05, donc de l'état de 2013. La loi n°2015-01 a remplacé cette annexe, et la loi n°2021-14 (article 562) l'a maintenue. La seule copie trouvée de l'annexe de 2015 est incomplète : tant qu'on n'en a pas une entière, les arrondissements restent ceux de 2013 et le niveau est marqué `provisoire: true`.
 
 La loi imprime les noms d'arrondissement en majuscules sans accents. Le champ `graphie` dit ce que vaut l'orthographe affichée :
 
@@ -53,7 +57,7 @@ Le champ `libelleLoi` garde le libellé tel qu'imprimé.
 
 ## Les pôles
 
-Les six pôles de développement ont été présentés le 23 septembre 2026. Aucun décret ne les fixe à ce jour : le calque est `provisoire`, daté et versionné à part des autres niveaux. Chaque pôle réunit des départements entiers, sauf le Grand-Nokoué, formé de cinq communes : Cotonou (le Littoral entier), Abomey-Calavi et Ouidah (Atlantique), Porto-Novo et Sèmè-Kpodji (Ouémé). L'Atlantique et l'Ouémé sont donc répartis entre deux pôles chacun. Le Grand-Nokoué n'a pas de chef-lieu confirmé : la valeur est laissée vide plutôt que devinée.
+Les six pôles de développement ont été créés par le Conseil des ministres du 7 octobre 2026. Son compte rendu, publié par le Secrétariat général du Gouvernement et archivé dans le dépôt, donne leur composition commune par commune : le calque est `officielle`, daté du 7 octobre 2026 et versionné à part des autres niveaux. Ce n'est pas un décret, et aucun décret n'a été retrouvé. Chaque pôle réunit des départements entiers, sauf le Grand-Nokoué, formé de cinq communes : Cotonou (le Littoral entier), Abomey-Calavi et Ouidah (Atlantique), Porto-Novo et Sèmè-Podji (Ouémé). L'Atlantique et l'Ouémé sont donc répartis entre deux pôles chacun. Le compte rendu ne fixe aucun chef-lieu : `chefLieu` vaut `null` pour les six pôles, plutôt qu'une valeur devinée.
 
 Un pôle n'apparaît jamais dans l'identifiant d'une commune.
 
