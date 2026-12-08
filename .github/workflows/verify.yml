@@ -1,7 +1,6 @@
 # Portail qualité : types, tests des deux paquets, parité JS/Python, site, image.
 # Rien ne se construit ni ne se déploie si ce workflow échoue.
-# Il n'y a volontairement AUCUN workflow de déploiement dans ce dépôt : il sera ajouté sur demande,
-# et ne devra jamais se déclencher seul sur un push.
+# Le déploiement (deploy.yml) l'appelle d'abord, et ne se lance qu'à la main : jamais sur un push.
 name: Verify
 
 on:

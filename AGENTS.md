@@ -220,8 +220,16 @@ Elodias, hors du dépôt.
   localement, en-têtes vérifiés dans chaque bloc, CSP sans violation). Elodias a autorisé le
   déploiement sur le VPS partagé le 2026-10-07 ; la procédure (accès, ordre DNS puis démarrage, image
   `linux/amd64`) est dans la mémoire privée, pas dans ce dépôt. Le DNS doit exister **avant** de démarrer
-  le conteneur. Il n'y a **volontairement aucun workflow de déploiement GitHub** : le créer sur demande,
-  et il ne doit jamais se déclencher seul sur un push. Ne pas pousser sans demande.
+  le conteneur. Le workflow `deploy.yml` (créé à la demande d'Elodias le 2026-12-08) se lance **à la main
+  seulement** (`workflow_dispatch`) : il ne doit jamais se déclencher seul sur un push. Il construit l'image
+  amd64, la pousse sur GHCR avec l'étiquette `main-<sha>`, puis appelle le VPS avec la clé de l'environnement
+  `prod`. Cette clé est **restreinte** dans `authorized_keys` à `/opt/takienta/deployer.sh` (`deploiement/`) :
+  elle ne sait que `verifier` ou `deployer [main|main-<sha>]`. Ne jamais l'élargir ni lui rendre un shell.
+  Installation et rotation : `VPS_HOST=<adresse> ./deploiement/installer-cle.sh` (clé dans `local-secrets/`).
+  Ne pas pousser ni déployer sans demande.
+- **Branches** : une seule branche locale, `main`, qui suit `origin/main`. Tout travail passe par une branche
+  courte et une PR. Les anciens historiques (dont celui qui cite une source privée) sont archivés hors dépôt
+  depuis le 2026-12-08 : ne jamais les réimporter ni les pousser.
 
 ## Tiers
 
