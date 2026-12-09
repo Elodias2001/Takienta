@@ -197,8 +197,10 @@ describe("cohérence des faits publiés", () => {
 
   it("dit ce qui est provisoire et ce que l'on ignore", () => {
     const texte = visible(pages.provenance);
-    for (const m of ["provisoire", "après 2013", "2015-01", "décret", "chefs-lieux", "517 villages"]) expect(texte).toContain(m);
-    expect(donnees.arrondissementsProvisoires).toBe(true);
+    for (const m of ["après 2015", "2015-01", "décret", "chefs-lieux", "517 villages", "521"]) expect(texte).toContain(m);
+    // Les arrondissements suivent l'annexe complète de la loi n°2015-01 ; le badge provisoire suit les données.
+    expect(texte.includes("provisoire")).toBe(true);
+    expect(pages.accueil.includes('arrondissements</span><br><span class="badge provisoire">')).toBe(donnees.arrondissementsProvisoires);
     // Les pôles suivent le compte rendu du Conseil des ministres : officiels, sans chef-lieu, et la page le dit.
     expect(donnees.calquePoles.provisoire).toBe(false);
     expect(donnees.aucunChefLieuDePole).toBe(true);
@@ -222,9 +224,29 @@ describe("cohérence des faits publiés", () => {
     expect(texte).toContain("article 5 de la loi n°2021-14");
   });
 
+  it("l'image Docker contient chaque extrait de data/sources que le site lit", () => {
+    // Le .dockerignore exclut data/sources : un extrait lu par le site doit y être réintégré, sinon l'image ne se construit pas.
+    const code = readFileSync(join(RACINE, "site/donnees.mjs"), "utf8");
+    const lus = [...code.matchAll(/lire\("data", "sources", "([^"]+)"\)/g)].map((m) => m[1]);
+    expect(lus.length).toBeGreaterThan(0);
+    const regles = readFileSync(join(RACINE, ".dockerignore"), "utf8").split("\n").map((l) => l.trim());
+    for (const f of lus) expect(regles).toContain(`!data/sources/${f}`);
+  });
+
+  it("donne chaque arrondissement renommé en 2015 et garde l'ancien nom en alias", () => {
+    const texte = visible(pages.provenance);
+    const rapprochement = JSON.parse(readFileSync(join(RACINE, "data/rapprochement-arrondissements.json"), "utf8")).arrondissements;
+    expect(donnees.arrondissementsRenommes.length).toBeGreaterThanOrEqual(rapprochement.length);
+    for (const r of donnees.arrondissementsRenommes) {
+      expect(pages.provenance).toContain(`<td>${r.nom}</td><td>${r.ancien}</td>`);
+      expect(donnees.arrondissements.find((a) => a.id === r.id).alias).toEqual([r.ancien]);
+    }
+    expect(texte).toContain(`${nombre(donnees.compte.villages2015)} villages et quartiers de ville`);
+  });
+
   it("l'empreinte attendue de la loi est celle du fichier archivé", () => {
-    const attendue = donnees.sources["loi-2013-05"].sha256;
-    const calculee = execFileSync("shasum", ["-a", "256", join(RACINE, "data/sources/loi-2013-05.pdf")], { encoding: "utf8" }).split(" ")[0];
+    const attendue = donnees.sources["loi-2015-01"].sha256;
+    const calculee = execFileSync("shasum", ["-a", "256", join(RACINE, "data/sources/loi-2015-01.pdf")], { encoding: "utf8" }).split(" ")[0];
     expect(calculee).toBe(attendue);
     expect(pages.provenance).toContain(`# attendu : ${attendue}`);
   });

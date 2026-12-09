@@ -61,10 +61,10 @@ const corps = `<div class="wrap">
     <div class="grille">
       <div class="mur"><span class="chiffre">${compte.departements}</span><span class="legende">départements</span></div>
       <div class="mur"><span class="chiffre">${compte.communes}</span><span class="legende">communes</span></div>
-      <div class="mur"><span class="chiffre">${compte.arrondissements}</span><span class="legende">arrondissements</span><br><span class="badge provisoire">provisoire</span></div>
+      <div class="mur"><span class="chiffre">${compte.arrondissements}</span><span class="legende">arrondissements</span>${donnees.arrondissementsProvisoires ? '<br><span class="badge provisoire">provisoire</span>' : ""}</div>
       <div class="mur"><span class="chiffre">${compte.poles}</span><span class="legende">pôles de développement</span>${donnees.calquePoles.provisoire ? '<br><span class="badge provisoire">provisoire</span>' : ""}</div>
     </div>
-    <p>Les arrondissements décrivent encore l'état de 2013, en attendant une copie entière de l'annexe de 2015 : la page
+    <p>Les arrondissements suivent l'annexe de la loi n°2015-01, maintenue par la loi n°2021-14 : la page
        <a href="/provenance">Provenance</a> dit ce que l'on sait et ce que l'on ne sait pas.</p>
   </section>
 

@@ -6,7 +6,9 @@ Entrées (toutes dans le dépôt, aucun appel réseau) :
   data/sources/loi-2021-14-communes.json   articles 4 et 5 de la loi 2021-14 : noms des départements et des communes
   data/rapprochement-communes.json   les six libellés de la loi 2013-05 qui diffèrent du nom au figeage
   data/sources/cm-2026-10-07-poles.json    composition des pôles (compte rendu du Conseil des ministres)
-  data/sources/loi-2013-05-arrondissements.json   annexe de la loi 2013-05 (arrondissements et villages)
+  data/sources/loi-2013-05-arrondissements.json   annexe de la loi 2013-05 : libellés des communes, clés de l'instantané
+  data/sources/loi-2015-01-arrondissements.json   annexe de la loi 2015-01, qui remplace celle de 2013 (arrondissements et villages)
+  data/rapprochement-arrondissements.json   libellés d'arrondissement de 2015 qui diffèrent de la clé de 2013
   data/identifiants-arrondissements.snapshot.json identifiants d'arrondissement
   data/sources.json                  registre des sources
 
@@ -26,7 +28,11 @@ SOURCE_DEPARTEMENTS = "loi-2021-14"   # article 4 (la loi 97-028 est abrogée pa
 SOURCE_COMMUNES = "loi-2021-14"       # article 5
 SOURCE_POLES = "cm-2026-10-07"        # compte rendu du Conseil des ministres, point I-1
 SOURCE_CHEFS_LIEUX = "decret-2016-397"  # chefs-lieux des départements (article 1er) ; aucun texte pour les autres niveaux
-SOURCE_ARRONDISSEMENTS = "loi-2013-05"  # unités administratives maintenues par l'article 562 de la loi 2021-14
+# Annexe de la loi 2013-05 telle que remplacée par la loi 2015-01 : unités maintenues par l'article 562 de la loi 2021-14.
+SOURCE_ARRONDISSEMENTS = "loi-2015-01"
+# Décision d'Elodias du 2026-12-08 : officiels, après une recherche d'un texte postérieur à 2015 restée vaine (voir la
+# note de la source loi-2015-01 dans data/sources.json).
+ARRONDISSEMENTS_PROVISOIRES = False
 # Ordre d'affichage des pôles, inchangé depuis le premier calque. Aucun texte ne fixe de chef-lieu de pôle.
 ORDRE_POLES = ["Nord-Ouest", "Nord-Est", "Centre", "Sud-Ouest", "Sud-Est", "Grand-Nokoué"]
 
@@ -146,24 +152,57 @@ def construire():
         d["chefLieu"] = trouve[0]
         d["chefLieuSource"] = SOURCE_CHEFS_LIEUX
 
-    # Arrondissements : la liste de l'annexe de la loi 2013-05, avec les identifiants de l'instantané.
+    # Arrondissements : la liste de l'annexe de la loi 2015-01, avec les identifiants de l'instantané. La clé d'un
+    # identifiant est le libellé imprimé en 2013 : un libellé de 2015 s'y rattache s'il a la même clé dans la même
+    # commune (accents, espaces et ponctuation ignorés), sinon par le fichier de rapprochement, justifié ligne à ligne.
     if SOURCE_ARRONDISSEMENTS not in registre:
         raise SystemExit("source absente du registre : " + SOURCE_ARRONDISSEMENTS)
-    annexe = lire("data", "sources", "loi-2013-05-arrondissements.json")
+    annexe_2015 = lire("data", "sources", "loi-2015-01-arrondissements.json")
     figes = {(i["parent"], i["cle"]): i["id"] for i in lire("data", "identifiants-arrondissements.snapshot.json")["identifiants"]}
-    liste = lister(annexe, communes)
-    if {(x["commune_id"], x["cle"]) for x in liste} != set(figes) or len(liste) != len(figes):
-        raise SystemExit("les arrondissements de l'annexe ne correspondent pas à l'instantané des identifiants")
-    arrondissements = []
+    par_cle_figee = {}
+    for parent, c in figes:
+        par_cle_figee.setdefault((parent, cle(c)), []).append(c)
+    if any(len(v) > 1 for v in par_cle_figee.values()):
+        raise SystemExit("deux clés figées identiques une fois normalisées")
+    rapprochement = {(r["commune"], r["libelle2015"]): r["libelle2013"]
+                     for r in lire("data", "rapprochement-arrondissements.json")["arrondissements"]}
+    anciens = {(x["commune_id"], x["cle"]): x for x in lister(annexe, communes)}
+    liste = lister(annexe_2015, communes)
+    arrondissements, utilises, rapproches = [], set(), set()
     for x in liste:
-        ident = figes[(x["commune_id"], x["cle"])]
-        e = {"id": ident, "type": "arrondissement", "nom": x["nom"], "tri": x["tri"], "parent": x["commune_id"],
-             "source": SOURCE_ARRONDISSEMENTS, "releveLe": registre[SOURCE_ARRONDISSEMENTS]["dateReleve"],
-             "confiance": registre[SOURCE_ARRONDISSEMENTS]["confiance"], "provisoire": True,
+        if x["rang"] is not None:
+            cle_figee = x["cle"]
+        elif (x["commune_id"], x["cle"]) in rapprochement:
+            cle_figee = rapprochement[(x["commune_id"], x["cle"])]
+            if cle(cle_figee) == cle(x["cle"]):
+                raise SystemExit("rapprochement inutile : " + x["cle"])
+            rapproches.add((x["commune_id"], x["cle"]))
+        else:
+            cle_figee = (par_cle_figee.get((x["commune_id"], cle(x["cle"]))) or [None])[0]
+        if (x["commune_id"], cle_figee) not in figes:
+            raise SystemExit("arrondissement de 2015 sans identifiant figé : %s %s" % (x["commune_id"], x["cle"]))
+        if (x["commune_id"], cle_figee) in utilises:
+            raise SystemExit("identifiant figé attribué deux fois : %s %s" % (x["commune_id"], cle_figee))
+        utilises.add((x["commune_id"], cle_figee))
+        ancien = anciens[(x["commune_id"], cle_figee)]
+        if x["graphie"] != "attestee" and ancien["graphie"] == "attestee" and cle(ancien["nom"]) == cle(x["nom"]):
+            # Aucun village de 2015 n'atteste la graphie, mais un village homonyme du même arrondissement l'attestait
+            # dans l'annexe de 2013 (texte officiel lui aussi) : on la garde, plutôt que de perdre un accent attesté.
+            x = dict(x, nom=ancien["nom"], tri=ancien["tri"], graphie="attestee")
+        e = {"id": figes[(x["commune_id"], cle_figee)], "type": "arrondissement", "nom": x["nom"], "tri": x["tri"],
+             "parent": x["commune_id"], "source": SOURCE_ARRONDISSEMENTS,
+             "releveLe": registre[SOURCE_ARRONDISSEMENTS]["dateReleve"],
+             "confiance": registre[SOURCE_ARRONDISSEMENTS]["confiance"], "provisoire": ARRONDISSEMENTS_PROVISOIRES,
              "graphie": x["graphie"]}
+        if cle(ancien["nom"]) != cle(x["nom"]):
+            e["alias"] = [ancien["nom"]]  # nom tiré du libellé de 2013 : un arrondissement renommé reste trouvable
         if x["rang"] is None:
             e["libelleLoi"] = x["libelleLoi"]
         arrondissements.append(e)
+    if utilises != set(figes):
+        raise SystemExit("identifiants figés sans arrondissement en 2015 : %s" % sorted(set(figes) - utilises))
+    if rapproches != set(rapprochement):
+        raise SystemExit("rapprochement d'arrondissement inutilisé : %s" % sorted(set(rapprochement) - rapproches))
     arrondissements.sort(key=lambda e: e["id"])
 
     # Pôles : composition du compte rendu du 7 octobre 2026, noms contrôlés contre le nom en vigueur, le nom au

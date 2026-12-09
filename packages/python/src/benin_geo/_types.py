@@ -45,7 +45,7 @@ class Commune:
 
 @dataclass(frozen=True)
 class Arrondissement:
-    """Arrondissement selon l'annexe de la loi n°2013-05 (état de 2013), niveau provisoire."""
+    """Arrondissement selon l'annexe de la loi n°2013-05, telle que remplacée par la loi n°2015-01."""
     #: ``BJ-<dép>-<com>-<NN>`` : NN est stable, il ne change jamais et n'est jamais réattribué.
     id: str
     #: Nom affiché. Voir ``graphie`` pour savoir si les accents sont vérifiés.
@@ -62,6 +62,8 @@ class Arrondissement:
     graphie: str
     #: Libellé imprimé dans la loi (majuscules sans accents). None pour les arrondissements numérotés.
     libelle_loi: Optional[str] = None
+    #: Ancien nom, tiré de l'annexe de 2013, quand la loi n°2015-01 a changé le libellé.
+    alias: Tuple[str, ...] = ()
     type: str = "arrondissement"
 
 

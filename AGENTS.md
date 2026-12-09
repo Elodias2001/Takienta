@@ -67,23 +67,34 @@ machine ne doit jamais apparaître. Avant un commit : `git var GIT_AUTHOR_IDENT`
 - **Chefs-lieux** : seuls les départements en ont un (`chefLieu`, `chefLieuSource`), d'après le décret
   n°2016-397 du 7 juillet 2016 (archivé, extrait `data/sources/decret-2016-397-chefs-lieux.json`), ajouté le
   2026-12-08 avec l'accord d'Elodias. Communes, arrondissements et pôles : aucun texte trouvé, donc rien.
-- **Arrondissements : 546, d'après l'annexe de la loi n°2013-05** (`data/sources/loi-2013-05.pdf`,
-  article 14), état de 2013. La loi n°2021-14 (article 562) maintient ces unités telles que
-  modifiées par la loi n°2015-01, qui remplace l'annexe. La seule copie trouvée de l'annexe de
-  2015 est incomplète : le niveau reste `provisoire` tant qu'on n'en a pas une entière. La liste extraite est
-  `data/sources/loi-2013-05-arrondissements.json` (tests : `tests/test_annexe_2013.py`).
+- **Arrondissements : 546, d'après l'annexe de la loi n°2015-01** (`data/sources/loi-2015-01.pdf`, copie
+  complète publiée par l'Assemblée nationale), qui remplace celle de la loi n°2013-05 (article 14) ; la loi
+  n°2021-14 (article 562) la maintient. Extrait relevé à l'image le 2026-12-08 :
+  `data/sources/loi-2015-01-arrondissements.json` (546 arrondissements, 5295 villages et quartiers ; chaque
+  arrondissement, commune et département se referme ; tests : `tests/test_annexe_2015.py`). Aucun arrondissement
+  créé ni supprimé depuis 2013. **Décision d'Elodias du 2026-12-08 : officiels,
+  `provisoire: false`** (constante `ARRONDISSEMENTS_PROVISOIRES` de `scripts/construire-donnees.py`), après une recherche
+  sans résultat d'un texte postérieur (sources consultées dans la note de `loi-2015-01`). Un texte postérieur trouvé
+  se traite comme celui-ci : archivé, relevé à l'image, avec Elodias. L'annexe de 2013 (`data/sources/loi-2013-05-arrondissements.json`, `tests/test_annexe_2013.py`)
+  reste : ses libellés sont les clés de l'instantané et ses anciens noms deviennent des alias.
   Kandi 1, 2 et 3 sont des arrondissements légaux (la loi les nomme ainsi). Tout autre découpage
   « ZONE 1 », « ZONE 2 » n'est pas dans la loi : ne pas l'utiliser.
-  Ne jamais lire les libellés ni les nombres sur le scan océrisé : il confond des chiffres.
+  Ne jamais lire les libellés ni les nombres sur le scan océrisé : il confond des chiffres. Tout se relève
+  à l'image (deux lectures indépendantes pour ce qui diffère de 2013).
 - **Libellés d'arrondissement** : la loi les imprime en majuscules sans accents. Un accent n'est
-  retenu que si un village du même arrondissement, de même nom, l'atteste (`graphie: attestee`),
-  sinon le libellé est seulement remis en casse de titre (`graphie: deduite-du-libelle`, accents
-  non vérifiables). **Ne jamais ajouter un accent de mémoire.** Les identifiants étant numérotés
+  retenu que si un village du même arrondissement, de même nom, l'atteste (`graphie: attestee`) dans
+  l'annexe de 2015, ou à défaut dans celle de 2013 quand le libellé n'a pas changé ; sinon le libellé est
+  seulement remis en casse de titre (`graphie: deduite-du-libelle`, accents non vérifiables).
+  **Ne jamais ajouter un accent de mémoire.** Les identifiants étant numérotés
   et non dérivés du nom, un nom se corrige sans changer l'identifiant.
   Code : `scripts/libelles_arrondissements.py`, `scripts/arrondissements_donnees.py`.
 - **Identifiants d'arrondissement** : `data/identifiants-arrondissements.snapshot.json`, **figé le
-  2026-10-07**. La clé d'un arrondissement est son libellé imprimé dans la loi (ou `rang:N` pour
-  Cotonou, Parakou et Porto-Novo), pas son nom affiché : un nom se corrige, jamais un identifiant.
+  2026-10-07** sur l'annexe de 2013. La clé d'un arrondissement est son libellé imprimé dans la loi de 2013 (ou
+  `rang:N` pour Cotonou, Parakou et Porto-Novo), pas son nom affiché : un nom se corrige, jamais un identifiant.
+  Un libellé de 2015 se rattache à sa clé s'il a la même forme sans accents ni ponctuation dans la même commune,
+  sinon par une ligne justifiée de `data/rapprochement-arrondissements.json` (16 lignes) ; l'ancien nom devient un
+  `alias`, cherché par `chercher`. Les numéros suivent l'ordre alphabétique au figeage, pas le nom actuel
+  (Pane, devenu Kpane, reste `BJ-BO-PER-04`).
   Mêmes règles que pour les communes : jamais renuméroté ni réattribué. Un arrondissement créé
   plus tard s'ajoute en fin de liste de sa commune, une suppression laisse un trou. Ne pas
   régénérer l'instantané ; `tests/test_arrondissements.py` le garde.

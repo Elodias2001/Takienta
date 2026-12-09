@@ -78,6 +78,13 @@ describe("chercher", () => {
     expect(ids("seme pdji")).toEqual([]);
   });
 
+  it("un arrondissement renommé par la loi n°2015-01 se trouve aussi par son nom de 2013 (alias)", () => {
+    const arr = (q: string) => chercher(q, { niveau: "arrondissement" }).map((e) => e.id);
+    expect(arr("Kpane")).toEqual(["BJ-BO-PER-04"]);
+    expect(arr("pane")).toContain("BJ-BO-PER-04");
+    expect(arr("gnonkourokali")).toEqual(["BJ-BO-NIK-02"]);
+  });
+
   it("apostrophe : N'Dali, ndali, n dali", () => {
     for (const q of ["N'Dali", "ndali", "n dali"]) expect(ids(q)).toEqual(["BJ-BO-NDA"]);
   });

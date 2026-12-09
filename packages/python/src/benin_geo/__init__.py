@@ -109,7 +109,7 @@ def chercher(requete: str, *, niveau: Optional[str] = None,
         if dans is not None and not _appartient(e, dans):
             continue
         meilleur = None
-        formes = (e.nom,) if isinstance(e, Arrondissement) else (e.nom, *e.alias)
+        formes = (e.nom, *e.alias)
         for forme in formes:
             n = normaliser(forme)
             if n == q:

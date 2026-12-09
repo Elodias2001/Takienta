@@ -37,8 +37,8 @@ export interface Commune extends Provenance {
 }
 
 /**
- * Arrondissement selon l'annexe de la loi n°2013-05 (état de 2013). Le niveau est provisoire tant que les
- * modifications postérieures n'ont pas été recherchées.
+ * Arrondissement selon l'annexe de la loi n°2013-05, telle que remplacée par la loi n°2015-01 et maintenue par
+ * la loi n°2021-14 (article 562).
  */
 export interface Arrondissement extends Provenance {
   /** `BJ-<dép>-<com>-<NN>` : NN est stable, il ne change jamais et n'est jamais réattribué. */
@@ -57,12 +57,14 @@ export interface Arrondissement extends Provenance {
   readonly graphie: "attestee" | "deduite-du-libelle";
   /** Libellé imprimé dans la loi (majuscules sans accents). Absent pour les arrondissements numérotés. */
   readonly libelleLoi?: string;
+  /** Ancien nom, tiré de l'annexe de 2013, quand la loi n°2015-01 a changé le libellé. */
+  readonly alias?: readonly string[];
 }
 
 /** Forme compacte embarquée dans le paquet, pour ne pas répéter les champs communs 546 fois. */
 export interface ArrondissementsCompacts {
   readonly commun: { readonly source: string; readonly releveLe: string; readonly confiance: Confiance; readonly provisoire: boolean };
-  readonly groupes: readonly (readonly [string, readonly (readonly [number, string, string, 0 | 1, string | null])[]])[];
+  readonly groupes: readonly (readonly [string, readonly (readonly [number, string, string, 0 | 1, string | null, (readonly string[])?])[]])[];
 }
 
 export interface Pole {
