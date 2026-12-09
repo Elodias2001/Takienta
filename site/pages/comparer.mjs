@@ -3,7 +3,9 @@ import { donnees } from "../donnees.mjs";
 import { coquille, esc } from "../layout.mjs";
 import { arrondissementsDe, commune, intituleSource, nomDepartement, parNom, poleDe, ratioCommunes, sourceCommunes, traces, viewBoxCommunes } from "../communes.mjs";
 
-const { communes } = donnees;
+const { communes, calquePoles } = donnees;
+// Le badge suit le calque, comme sur la carte : il disparaît quand les pôles ne sont plus provisoires.
+const badgePoles = calquePoles.provisoire ? ' <span class="badge provisoire">provisoire</span>' : "";
 const DEFAUT = { a: "BJ-AK-NAT", b: "BJ-LI-COT" };
 const COTES = [
   { k: "a", libelle: "Commune A", jeton: "--tk-accent" },
@@ -51,7 +53,7 @@ ${parNom.map((c) => `      <label><input type="radio" name="${k}" id="${k}-${c.i
 const lignes = [
   ["Commune", (c) => `<b>${esc(c.nom)}</b>`],
   ["Département", (c) => esc(nomDepartement[c.parent])],
-  ["Pôle", (c) => `${esc(poleDe(c.id).nom)} <span class="badge provisoire">provisoire</span>`],
+  ["Pôle", (c) => `${esc(poleDe(c.id).nom)}${badgePoles}`],
   ["Arrondissements", (c) => String(arrondissementsDe(c.id).length)],
   ["Leurs noms", (c) => esc(arrondissementsDe(c.id).map((x) => x.nom).join(", "))],
   ["Autres graphies", (c) => (c.alias?.length ? esc(c.alias.join(", ")) : "aucune")],
