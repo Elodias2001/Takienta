@@ -88,12 +88,18 @@ jobs:
         env:
           SITE_HOST: ${{ vars.SITE_HOST }}
         run: |
+          # Tout se réessaie, en-têtes compris : juste après le redémarrage, une réponse peut encore
+          # venir de la bascule entre l'ancien et le nouveau conteneur (échec du 2026-12-09, run 48273968447).
+          n=0
           for i in $(seq 1 12); do
             if curl -sf "https://$SITE_HOST/health" > /dev/null && curl -sf -o /dev/null "https://$SITE_HOST/"; then
               n="$(curl -sI "https://$SITE_HOST/" | grep -c -i -E '^(strict-transport-security|content-security-policy):' || true)"
-              [ "$n" = 2 ] || { echo "::error::en-têtes HSTS ou CSP absents"; exit 1; }
-              echo "site en ligne (essai $i)"; exit 0
+              if [ "$n" = 2 ]; then echo "site en ligne, HSTS et CSP présents (essai $i)"; exit 0; fi
+              echo "en-têtes incomplets ($n sur 2), nouvel essai ($i/12)"
+            else
+              echo "attente du site ($i/12)"
             fi
-            echo "attente du site ($i/12)"; sleep 5
+            sleep 5
           done
+          if [ "$n" != 0 ]; then echo "::error::en-têtes HSTS ou CSP absents après 60 s ($n sur 2)"; exit 1; fi
           echo "::error::https://$SITE_HOST ne répond pas après 60 s"; exit 1
