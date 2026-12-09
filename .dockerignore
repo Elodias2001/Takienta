@@ -12,8 +12,10 @@ local-secrets
 .og-tmp
 *.log
 # Le site n'a besoin ni des paquets Python, ni des archives de sources, ni des contours bruts.
+# Seule exception : l'extrait de la loi 2015-01, dont la page provenance tire le nombre de villages.
 packages/python
 data/sources
+!data/sources/loi-2015-01-arrondissements.json
 assets/carte/*.geojson
 assets/carte/*.metadata.json
 docs/cadrage

@@ -224,6 +224,15 @@ describe("cohérence des faits publiés", () => {
     expect(texte).toContain("article 5 de la loi n°2021-14");
   });
 
+  it("l'image Docker contient chaque extrait de data/sources que le site lit", () => {
+    // Le .dockerignore exclut data/sources : un extrait lu par le site doit y être réintégré, sinon l'image ne se construit pas.
+    const code = readFileSync(join(RACINE, "site/donnees.mjs"), "utf8");
+    const lus = [...code.matchAll(/lire\("data", "sources", "([^"]+)"\)/g)].map((m) => m[1]);
+    expect(lus.length).toBeGreaterThan(0);
+    const regles = readFileSync(join(RACINE, ".dockerignore"), "utf8").split("\n").map((l) => l.trim());
+    for (const f of lus) expect(regles).toContain(`!data/sources/${f}`);
+  });
+
   it("donne chaque arrondissement renommé en 2015 et garde l'ancien nom en alias", () => {
     const texte = visible(pages.provenance);
     const rapprochement = JSON.parse(readFileSync(join(RACINE, "data/rapprochement-arrondissements.json"), "utf8")).arrondissements;
