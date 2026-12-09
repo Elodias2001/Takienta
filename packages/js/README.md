@@ -22,7 +22,7 @@ h.arrondissement.nom;                  // "Kandi 1"
 
 ## Ce que contient chaque enregistrement
 
-Un enregistrement porte sa source, la date du relevé et un niveau de confiance (`officielle`, `derivee` ou `provisoire`). Les départements et les communes viennent de la loi n°2021-14 portant code de l'administration territoriale, les arrondissements de l'annexe de la loi n°2013-05 (état de 2013, marqués provisoires), les pôles du compte rendu du Conseil des ministres du 7 octobre 2026. La page [Provenance](https://takienta.sabar.app/provenance) dit ce que l'on sait, ce que l'on ne sait pas encore et comment le vérifier.
+Un enregistrement porte sa source, la date du relevé et un niveau de confiance (`officielle`, `derivee` ou `provisoire`). Les départements et les communes viennent de la loi n°2021-14 portant code de l'administration territoriale, les arrondissements de l'annexe de la loi n°2015-01, qui remplace celle de la loi n°2013-05, les pôles du compte rendu du Conseil des ministres du 7 octobre 2026. La page [Provenance](https://takienta.sabar.app/provenance) dit ce que l'on sait, ce que l'on ne sait pas encore et comment le vérifier.
 
 ## Fonctions
 

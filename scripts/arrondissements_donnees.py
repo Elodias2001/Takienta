@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Rattache les arrondissements de l'annexe de la loi 2013-05 aux 77 communes et fixe leur ordre.
+"""Rattache les arrondissements d'une annexe (loi 2013-05 ou loi 2015-01) aux 77 communes et fixe leur ordre.
+
+L'annexe de 2013 n'a pas d'en-tête de commune pour Cotonou (ses arrondissements ont commune null) ; celle de 2015 en a un.
 
 Ordre dans une commune : arrondissements numérotés par rang légal (1er, 2ème...), les autres par clé de tri du nom.
 Le numéro d'un identifiant est la position dans cet ordre au moment de la figeage, puis il ne bouge plus."""
@@ -23,10 +25,10 @@ def rattacher(extrait, communes):
             raise SystemExit("commune de l'annexe sans correspondance : " + c["libelle"])
         table[(c["departement"], c["libelle"])] = par_cle[k]
     cotonou = par_cle[cle(COMMUNE_DU_LITTORAL)]
-    if len(set(table.values())) != len(table) or cotonou in table.values():
+    if len(set(table.values())) != len(table):
         raise SystemExit("rattachement de communes non biunivoque")
-    if len(table) + 1 != len(communes):
-        raise SystemExit("77 communes attendues, %d rattachées" % (len(table) + 1))
+    if len(set(table.values()) | {cotonou}) != len(communes):
+        raise SystemExit("77 communes attendues, %d rattachées" % len(set(table.values()) | {cotonou}))
     return table, cotonou
 
 

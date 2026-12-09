@@ -8,7 +8,8 @@ const racine = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lire = (nom) => JSON.parse(readFileSync(join(racine, "data", nom), "utf8"));
 
 // Les 546 arrondissements partagent source, date, confiance et statut : on ne les répète pas, pour tenir sous le seuil de poids.
-// Ligne : [numéro dans la commune, nom, tri, 1 si graphie attestée sinon 0, libellé de la loi ou null]. Le test d'égalité avec data/ garantit l'absence de perte.
+// Ligne : [numéro dans la commune, nom, tri, 1 si graphie attestée sinon 0, libellé de la loi ou null, alias s'il y en a].
+// Le test d'égalité avec data/ garantit l'absence de perte.
 function compacterArrondissements() {
   const liste = lire("arrondissements.json");
   const commun = (({ source, releveLe, confiance, provisoire }) => ({ source, releveLe, confiance, provisoire }))(liste[0]);
@@ -21,7 +22,9 @@ function compacterArrondissements() {
     if (a.graphie !== "attestee" && a.graphie !== "deduite-du-libelle") throw new Error(`${a.id} : graphie inconnue`);
     let groupe = groupes.at(-1);
     if (groupe?.[0] !== a.parent) groupes.push((groupe = [a.parent, []]));
-    groupe[1].push([Number(a.id.slice(-2)), a.nom, a.tri, a.graphie === "attestee" ? 1 : 0, a.libelleLoi ?? null]);
+    const ligne = [Number(a.id.slice(-2)), a.nom, a.tri, a.graphie === "attestee" ? 1 : 0, a.libelleLoi ?? null];
+    if (a.alias) ligne.push(a.alias);
+    groupe[1].push(ligne);
   }
   return { commun, groupes };
 }

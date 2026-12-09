@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Arrondissements issus de l'annexe de la loi 2013-05. Les comptes viennent de la loi : on ne les ajuste pas."""
+"""Arrondissements issus de l'annexe de la loi 2013-05, remplacée par celle de la loi 2015-01. Les comptes viennent de la
+loi : on ne les ajuste pas. Les identifiants ont été figés sur l'annexe de 2013 : leur clé est le libellé de 2013."""
 import json, os, re, subprocess, sys, tempfile, unittest
 from jsonschema import Draft202012Validator
 
@@ -15,7 +16,11 @@ def lire(*chemin):
 
 ARR = lire("data", "arrondissements.json")
 COMMUNES = lire("data", "communes.json")
-EXTRAIT = lire("data", "sources", "loi-2013-05-arrondissements.json")
+EXTRAIT = lire("data", "sources", "loi-2015-01-arrondissements.json")
+EXTRAIT_2013 = lire("data", "sources", "loi-2013-05-arrondissements.json")
+RAPPROCHEMENT = {(r["commune"], r["libelle2015"]): r["libelle2013"]
+                 for r in lire("data", "rapprochement-arrondissements.json")["arrondissements"]}
+SOURCE = "loi-2015-01"
 REGISTRE = lire("data", "sources.json")["sources"]
 
 
@@ -47,9 +52,9 @@ class Integrite(unittest.TestCase):
         v = Draft202012Validator(lire("data", "schema", "entite.schema.json"))
         for a in ARR:
             self.assertEqual([e.message for e in v.iter_errors(a)], [], a["id"])
-            self.assertEqual(a["source"], "loi-2013-05")
-            self.assertEqual(a["confiance"], REGISTRE["loi-2013-05"]["confiance"])
-            self.assertIs(a["provisoire"], True)
+            self.assertEqual(a["source"], SOURCE)
+            self.assertEqual(a["confiance"], REGISTRE[SOURCE]["confiance"])
+            self.assertIs(a["provisoire"], False)  # décision d'Elodias du 2026-12-08
 
     def test_identifiants_uniques_et_sequentiels_par_commune(self):
         self.assertEqual(len({a["id"] for a in ARR}), len(ARR))
@@ -58,10 +63,14 @@ class Integrite(unittest.TestCase):
             self.assertEqual(numeros, list(range(1, len(numeros) + 1)), c["id"])
             self.assertTrue(all(a["id"].startswith(c["id"] + "-") for a in ARR if a["parent"] == c["id"]))
 
-    def test_ordre_alphabetique_dans_la_commune(self):
+    def test_ordre_alphabetique_dans_la_commune_au_figeage(self):
+        """Les numéros suivent l'ordre alphabétique des noms de 2013, au moment du figeage, et ne bougent plus : un
+        arrondissement renommé depuis (Pane, devenu Kpane en 2015) garde son numéro même si l'ordre ne tombe plus juste."""
         for c in COMMUNES:
-            tris = [a["tri"] for a in ARR if a["parent"] == c["id"]]
+            tris = [L.tri(a["alias"][0]) if "alias" in a else a["tri"] for a in ARR if a["parent"] == c["id"]]
             self.assertEqual(tris, sorted(tris), c["id"])
+        perere = [a["nom"] for a in ARR if a["parent"] == "BJ-BO-PER"]
+        self.assertEqual(perere.index("Kpane"), 3)
 
     def test_aucun_nom_en_double_dans_une_commune(self):
         cles = [(a["parent"], a["nom"]) for a in ARR]
@@ -92,13 +101,16 @@ class Graphie(unittest.TestCase):
         self.assertEqual(L.graphie(a), ("Bori", "deduite-du-libelle"))
 
     def test_aucun_accent_invente_dans_les_donnees(self):
+        """Une graphie attestée est celle d'un village homonyme du même arrondissement dans l'annexe de 2015, ou à défaut
+        dans celle de 2013 quand le libellé n'a pas changé."""
         for a in ARR:
             if a["graphie"] == "deduite-du-libelle":
                 self.assertEqual(a["nom"].upper(), a["libelleLoi"], a["id"])
             elif "libelleLoi" in a:
                 self.assertEqual(L.cle(a["nom"]), L.cle(a["libelleLoi"]), a["id"])
-                village = next(v for e in EXTRAIT["arrondissements"] if e["libelle"] == a["libelleLoi"] for v in e["villages"] if v == a["nom"])
-                self.assertEqual(village, a["nom"])
+                villages = [v for e in EXTRAIT["arrondissements"] + EXTRAIT_2013["arrondissements"]
+                            if e["libelle"] and L.cle(e["libelle"]) == L.cle(a["libelleLoi"]) for v in e["villages"]]
+                self.assertIn(a["nom"], villages, a["id"])
 
 
 class Instantane(unittest.TestCase):
@@ -108,7 +120,7 @@ class Instantane(unittest.TestCase):
         self.assertEqual(len(d["identifiants"]), 546)
         self.assertEqual(len({i["id"] for i in d["identifiants"]}), 546)
         self.assertEqual({(i["id"], i["parent"], i["cle"]) for i in d["identifiants"]},
-                         {(a["id"], a["parent"], a["cle"] if "libelleLoi" not in a else a["libelleLoi"]) for a in ARR_AVEC_CLE})
+                         {(a["id"], a["parent"], a["cle"]) for a in ARR_AVEC_CLE})
 
     def test_aucun_identifiant_fige_ne_disparait_ni_ne_change_de_parent(self):
         reel = {a["id"]: a["parent"] for a in ARR}
@@ -124,7 +136,16 @@ class Instantane(unittest.TestCase):
         self.assertEqual(neuf, fige)
 
 
-ARR_AVEC_CLE = [dict(a, cle="rang:%d" % int(a["id"][-2:])) if "libelleLoi" not in a else a for a in ARR]
+def cle_figee(a):
+    """Clé de l'instantané : « rang:N », le libellé de 2015 rapproché de celui de 2013, ou le libellé de 2013 de même clé."""
+    if "libelleLoi" not in a:
+        return "rang:%d" % int(a["id"][-2:])
+    if (a["parent"], a["libelleLoi"]) in RAPPROCHEMENT:
+        return RAPPROCHEMENT[(a["parent"], a["libelleLoi"])]
+    return next(e["libelle"] for e in EXTRAIT_2013["arrondissements"] if e["libelle"] and L.cle(e["libelle"]) == L.cle(a["libelleLoi"]))
+
+
+ARR_AVEC_CLE = [dict(a, cle=cle_figee(a)) for a in ARR]
 
 
 def lire_abs(chemin):

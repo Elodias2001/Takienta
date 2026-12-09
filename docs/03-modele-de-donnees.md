@@ -11,10 +11,10 @@ Ce que porte un enregistrement, et comment lire les niveaux de confiance. La rè
   "nom": "Kandi 1",
   "tri": "kandi 1",
   "parent": "BJ-AL-KAN",
-  "source": "loi-2013-05",
-  "releveLe": "2026-10-07",
+  "source": "loi-2015-01",
+  "releveLe": "2026-12-08",
   "confiance": "officielle",
-  "provisoire": true,
+  "provisoire": false,
   "graphie": "deduite-du-libelle",
   "libelleLoi": "KANDI 1"
 }
@@ -50,11 +50,11 @@ Le nom affiché est celui de l'article 5 de la loi n°2021-14 portant code de l'
 
 ## Les arrondissements
 
-Leur liste vient de l'annexe de la loi n°2013-05, donc de l'état de 2013. La loi n°2015-01 a remplacé cette annexe, et la loi n°2021-14 (article 562) l'a maintenue. La seule copie trouvée de l'annexe de 2015 est incomplète : tant qu'on n'en a pas une entière, les arrondissements restent ceux de 2013 et le niveau est marqué `provisoire: true`.
+Leur liste vient de l'annexe de la loi n°2015-01 du 6 mars 2015, qui remplace celle de la loi n°2013-05 et que la loi n°2021-14 (article 562) maintient. Elle a été relevée à l'image dans la copie publiée par l'Assemblée nationale, archivée dans le dépôt. Aucun arrondissement n'a été créé ni supprimé depuis 2013. Ceux dont le libellé a changé (Djidja devenu Djidja Centre, par exemple) gardent leur identifiant : le nom de 2013 passe dans `alias`, et `chercher` les trouve par l'un ou l'autre. Le 8 décembre 2026, aucun texte postérieur modifiant cette liste n'a été trouvé (hors loi n°2021-14) : le niveau n'est plus marqué provisoire.
 
-La loi imprime les noms d'arrondissement en majuscules sans accents. Le champ `graphie` dit ce que vaut l'orthographe affichée :
+La loi imprime les noms d'arrondissement en majuscules, presque toujours sans accents. Le champ `graphie` dit ce que vaut l'orthographe affichée :
 
-- `attestee` : la loi l'écrit ainsi (arrondissements numérotés), ou un village du même arrondissement, de même nom, l'atteste.
+- `attestee` : la loi l'écrit ainsi (arrondissements numérotés), ou un village du même arrondissement, de même nom, l'atteste (dans l'annexe de 2015, ou à défaut dans celle de 2013 quand le libellé n'a pas changé).
 - `deduite-du-libelle` : le libellé de la loi a seulement été remis en casse de titre. Les accents ne sont pas vérifiables, aucun n'a été ajouté de mémoire.
 
 Le champ `libelleLoi` garde le libellé tel qu'imprimé.

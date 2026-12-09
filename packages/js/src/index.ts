@@ -90,7 +90,7 @@ export function chercher(requete: string, options: OptionsRecherche = {}): reado
   for (const e of candidats) {
     if (options.dans !== undefined && !appartient(e, options.dans)) continue;
     let meilleur = Infinity;
-    const formes = e.type === "arrondissement" ? [e.nom] : [e.nom, ...(e.alias ?? [])];
+    const formes = [e.nom, ...(e.alias ?? [])];
     for (const forme of formes) {
       const n = normaliser(forme);
       const rang = n === q ? 0 : n.startsWith(q) ? 1 : n.split(" ").some((mot) => mot.startsWith(q)) ? 2 : n.includes(q) ? 3 : n.replace(/ /g, "").includes(compact) ? 4 : Infinity;

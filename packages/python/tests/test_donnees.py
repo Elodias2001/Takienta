@@ -91,17 +91,19 @@ class TestArrondissements:
             reel[a.parent[:5]] = reel.get(a.parent[:5], 0) + 1
         assert reel == attendu
 
-    def test_identifiants_sequentiels_source_declaree_niveau_provisoire(self):
+    def test_identifiants_sequentiels_source_declaree_niveau_officiel(self):
         assert len({a.id for a in b.arrondissements}) == 546
         for c in b.communes:
             numeros = [int(a.id[-2:]) for a in b.arrondissements_de(c.id)]
             assert numeros == list(range(1, len(numeros) + 1)), c.id
-        assert all(a.source in b.sources and a.provisoire is True for a in b.arrondissements)
+        assert all(a.source in b.sources and a.provisoire is False for a in b.arrondissements)
 
     def test_identique_a_data(self):
         def vers_json(a):
             d = {"id": a.id, "type": a.type, "nom": a.nom, "tri": a.tri, "parent": a.parent, "source": a.source,
                  "releveLe": a.releve_le, "confiance": a.confiance, "provisoire": a.provisoire, "graphie": a.graphie}
+            if a.alias:
+                d["alias"] = list(a.alias)
             if a.libelle_loi is not None:
                 d["libelleLoi"] = a.libelle_loi
             return d
@@ -200,6 +202,13 @@ class TestChercher:
     def test_seme_podji_par_alias_pas_par_approximation(self):
         assert ids("seme podji") == ["BJ-OU-SEM"]
         assert ids("seme pdji") == []
+
+    def test_arrondissement_renomme_trouve_par_son_nom_de_2013(self):
+        def arr(q):
+            return [e.id for e in b.chercher(q, niveau="arrondissement")]
+        assert arr("Kpane") == ["BJ-BO-PER-04"]
+        assert "BJ-BO-PER-04" in arr("pane")
+        assert arr("gnonkourokali") == ["BJ-BO-NIK-02"]
 
     def test_apostrophe(self):
         for q in ("N'Dali", "ndali", "n dali"):

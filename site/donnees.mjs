@@ -16,6 +16,7 @@ const arrondissements = lire("data", "arrondissements.json");
 const calque = lire("data", "poles.json");
 const registre = lire("data", "sources.json").sources;
 const carte = lire("assets", "carte", "source.json");
+const annexe2015 = lire("data", "sources", "loi-2015-01-arrondissements.json");
 const figes = new Map(lire("data", "identifiants.snapshot.json").identifiants.map((i) => [i.id, i.nom]));
 
 const distinct = (liste, champ) => [...new Set(liste.map((e) => e[champ]))].sort();
@@ -35,6 +36,8 @@ export const donnees = {
     arrondissements: arrondissements.length,
     poles: calque.poles.length,
     sources: Object.keys(registre).length,
+    // Villages et quartiers de ville de l'annexe de la loi n°2015-01 (somme des en-têtes d'arrondissement).
+    villages2015: annexe2015.arrondissements.reduce((s, a) => s + a.villagesAnnonces, 0),
     // Noms d'arrondissement dont les accents ne sont pas vérifiables.
     graphiesDeduites: arrondissements.filter((a) => a.graphie === "deduite-du-libelle").length,
   },
@@ -50,6 +53,8 @@ export const donnees = {
   aucunChefLieuDePole: calque.poles.every((p) => p.chefLieu === null),
   // Communes dont la loi n°2021-14 écrit le nom autrement qu'à la création des identifiants : l'ancien nom reste un alias.
   renommees: communes.filter((c) => c.nom !== figes.get(c.id)).map((c) => ({ id: c.id, nom: c.nom, ancien: figes.get(c.id) })),
+  // Arrondissements dont l'annexe de la loi n°2015-01 change le libellé : même identifiant, l'ancien nom reste un alias.
+  arrondissementsRenommes: arrondissements.filter((a) => a.alias).map((a) => ({ id: a.id, nom: a.nom, ancien: a.alias[0] })),
   exemple: arrondissements.find((a) => a.id === "BJ-AL-KAN-04"),
   nombre,
 };

@@ -33,13 +33,15 @@ def _source(d: Dict[str, Any]) -> Source:
 
 
 def _arrondissements(compact: Dict[str, Any]) -> Tuple[Arrondissement, ...]:
+    """Ligne compacte : [numéro, nom, tri, attestée (0 ou 1), libellé de la loi ou None, alias éventuels]."""
     c = compact["commun"]
     return tuple(
-        Arrondissement(id="%s-%02d" % (parent, numero), nom=nom, tri=tri, parent=parent, source=c["source"],
-                       releve_le=c["releveLe"], confiance=c["confiance"], provisoire=c["provisoire"],
-                       graphie="attestee" if attestee == 1 else "deduite-du-libelle", libelle_loi=libelle)
+        Arrondissement(id="%s-%02d" % (parent, ligne[0]), nom=ligne[1], tri=ligne[2], parent=parent,
+                       source=c["source"], releve_le=c["releveLe"], confiance=c["confiance"],
+                       provisoire=c["provisoire"], graphie="attestee" if ligne[3] == 1 else "deduite-du-libelle",
+                       libelle_loi=ligne[4], alias=tuple(ligne[5]) if len(ligne) > 5 else ())
         for parent, lignes in compact["groupes"]
-        for numero, nom, tri, attestee, libelle in lignes
+        for ligne in lignes
     )
 
 

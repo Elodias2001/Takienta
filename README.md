@@ -10,10 +10,10 @@ Départements, communes, arrondissements et pôles de développement, hors ligne
 |---|---|---|---|
 | Départements | 12 | Loi n°2021-14 du 20 décembre 2021, article 4 | officielle |
 | Communes | 77 | Loi n°2021-14 du 20 décembre 2021, article 5 | officielle |
-| Arrondissements | 546 | Annexe de la loi n°2013-05, état de 2013 | officielle, niveau provisoire |
+| Arrondissements | 546 | Annexe de la loi n°2015-01 du 6 mars 2015, maintenue par la loi n°2021-14 | officielle |
 | Pôles de développement | 6 | Compte rendu du Conseil des ministres du 7 octobre 2026 | officielle |
 
-Les arrondissements décrivent encore l'état de 2013 : la loi n°2015-01 a remplacé l'annexe, mais la seule copie trouvée est incomplète. Les pôles n'ont pas de décret ni de chef-lieu fixé. Les chefs-lieux des départements viennent du décret n°2016-397 du 7 juillet 2016. La page de provenance du site et la fiche [Modèle de données](docs/03-modele-de-donnees.md) disent ce que l'on sait, ce que l'on ne sait pas encore et comment le vérifier. Les documents qui fondent les données sont archivés dans `data/sources/`, avec leur empreinte SHA-256, et la construction ne rappelle jamais le réseau.
+Les arrondissements suivent l'annexe de la loi n°2015-01, qui remplace celle de 2013 ; aucun texte postérieur qui la modifie n'a été trouvé. Les pôles n'ont pas de décret ni de chef-lieu fixé. Les chefs-lieux des départements viennent du décret n°2016-397 du 7 juillet 2016. La page de provenance du site et la fiche [Modèle de données](docs/03-modele-de-donnees.md) disent ce que l'on sait, ce que l'on ne sait pas encore et comment le vérifier. Les documents qui fondent les données sont archivés dans `data/sources/`, avec leur empreinte SHA-256, et la construction ne rappelle jamais le réseau.
 
 ## Statut
 

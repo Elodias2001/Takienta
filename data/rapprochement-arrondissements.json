@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "note": "Libellés d'arrondissement de l'annexe de la loi 2015-01 qui diffèrent, une fois accents, espaces et ponctuation retirés, du libellé de la loi 2013-05 qui sert de clé à l'identifiant figé. Chaque ligne rattache le libellé de 2015 à l'identifiant existant, dans la même commune : aucun arrondissement n'a été créé ni supprimé en 2015, et chaque commune a le même nombre d'arrondissements. Les villages communs, relevés à l'image dans les deux annexes, justifient le rattachement. Vérifié par tests/test_annexe_2015.py et par scripts/construire-donnees.py, qui échoue si une ligne manque ou ne sert pas.",
+  "arrondissements": [
+    {
+      "commune": "BJ-AL-BAN",
+      "libelle2015": "SOMPEREKOU",
+      "libelle2013": "SOMPEROUKOU",
+      "page2015": 7,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 11 villages en 2015, 11 en 2013, 9 sous le même nom (Bonyangou, Bourin, Gnandarou, Kégamorou, Poto, Poto-Gah, Simpérou, Simpérou-Gah, Sompéroukou-Gbessara)."
+    },
+    {
+      "commune": "BJ-AK-BOU",
+      "libelle2015": "BOUKOMBE",
+      "libelle2013": "BOUKOUMBE",
+      "page2015": 20,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 22 villages en 2015, 22 en 2013, 18 sous le même nom (Ditchendia, Ikounga, Koudahongou, Koukouatchiengou, Koumaagou, Koumatié, Koumontchirgou, Kounadogou, Kountchougou, Koupagou, Koussayagou, Koussetiegou, Koussocoingou, Koutagou, Koutatiégou, Koutchata, Koutchatahongou, Zongo)."
+    },
+    {
+      "commune": "BJ-AK-BOU",
+      "libelle2015": "NATTA",
+      "libelle2013": "NATA",
+      "page2015": 22,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 13 villages en 2015, 13 en 2013, 11 sous le même nom (DipokorFontri, Koudogou, Koukoua, Koukpintiegou, Kounakogou, Kouporgou, Koussakou, Koutangou, Koutoutougou, Kouwonatougou, Kouwotchirgou)."
+    },
+    {
+      "commune": "BJ-AQ-SOA",
+      "libelle2015": "GANVIE I",
+      "libelle2013": "GANVIE 1",
+      "page2015": 53,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 10 villages en 2015, 10 en 2013, 10 sous le même nom (Agonmèkomey, Agoundankomey, Gansougbamey, Gbamey-Tchèwa, Gounsoédji, Hindagao, Kpassikomey, Sokomey, Tohokomey, Yokagao)."
+    },
+    {
+      "commune": "BJ-AQ-SOA",
+      "libelle2015": "GANVIE II",
+      "libelle2013": "GANVIE 2",
+      "page2015": 53,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 11 villages en 2015, 11 en 2013, 11 sous le même nom (Agbongamey, Ahouanmongao, Dakomey, Dakomey-Yohonoukon, Dossougao, Gounsoégbamey, Guèdèvié, Guèdèvié-Gbègbèssa, Havè, Kindji, Sinhoungbomey)."
+    },
+    {
+      "commune": "BJ-BO-NIK",
+      "libelle2015": "GNONKOURAKALI",
+      "libelle2013": "GNONKOUROKALI",
+      "page2015": 72,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 10 villages en 2015, 10 en 2013, 8 sous le même nom (Gbari, Gneltoko, Gnonkourakali, Gourou-Pibou, Guinrou, Soubo-Baraworou, Soubo-Gandérou, Woroumangassarou). Village homonyme en 2015 : Gnonkourakali."
+    },
+    {
+      "commune": "BJ-BO-NIK",
+      "libelle2015": "SEREKALE",
+      "libelle2013": "SEREKALI",
+      "page2015": 73,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 12 villages en 2015, 12 en 2013, 10 sous le même nom (Baani, Ganrou, Ganrou -Peulh, Gbégourou, Kassapéré, Koni, Moussouré, Ouenra-Peulh, Séréwondirou, Yao-Gourou). Village homonyme en 2015 : Sérékalé."
+    },
+    {
+      "commune": "BJ-BO-PER",
+      "libelle2015": "KPANE",
+      "libelle2013": "PANE",
+      "page2015": 77,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 3 villages en 2015, 3 en 2013, 1 sous le même nom (Tabérou). Les deux autres changent de la même façon que le libellé : Bougnérou devient Kpane Bougnérou, Panè-Guéa devient Kpanè-Guéa."
+    },
+    {
+      "commune": "BJ-CO-DAS",
+      "libelle2015": "GBAFO",
+      "libelle2013": "GBAFFO",
+      "page2015": 87,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 5 villages en 2015, 4 en 2013, 3 sous le même nom (Awaya, Dovi-Some, Gnonkpingnon). Village homonyme en 2015 : Gbafo. Le cinquième, Lamanou-Déwé, est nouveau ; le village homonyme passe de Gbaffo à Gbafo."
+    },
+    {
+      "commune": "BJ-KO-KLO",
+      "libelle2015": "KLOUEKANMEY",
+      "libelle2013": "KLOUEKANME",
+      "page2015": 112,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 13 villages en 2015, 13 en 2013, 12 sous le même nom (Agblécomè, Agbodonhouin, Davitohoué, Djidjoli, Ehuzu, Honhlonmitonhou, Klouékanmè-Gare, Sèglahoué, Tchanvédji, Totroyoyou, Zondrébohoué, Zouvou)."
+    },
+    {
+      "commune": "BJ-DO-DJO",
+      "libelle2015": "SERO",
+      "libelle2013": "SEROU",
+      "page2015": 126,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 9 villages en 2015, 9 en 2013, 7 sous le même nom (Alfa kpara, Bouloum, Boumvari, Déwa, Kpali, Minanga, Nagatchohi). Village homonyme en 2015 : Séro."
+    },
+    {
+      "commune": "BJ-OU-AVR",
+      "libelle2015": "GBOZOUNME",
+      "libelle2013": "GBOZOUME",
+      "page2015": 161,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 5 villages en 2015, 5 en 2013, 5 sous le même nom (Agamadin, Agbomassè, Gbozounmè, Houngon-Djinon, Séligon). Village homonyme en 2015 : Gbozounmè."
+    },
+    {
+      "commune": "BJ-ZO-DJI",
+      "libelle2015": "DJIDJA CENTRE",
+      "libelle2013": "DJIDJA",
+      "page2015": 194,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 15 villages en 2015, 15 en 2013, 15 sous le même nom (Agondokpoé, Agonhohoun, Djessi, Djidja-Aligoudo, Dona, Gbihoungon, Hounvi, Komè, Madjavi, Sawlakpa, Sovlegni, Wogbaye, Yè, Zakan, Zinkanmè)."
+    },
+    {
+      "commune": "BJ-ZO-OUI",
+      "libelle2015": "OUINHI CENTRE",
+      "libelle2013": "OUINHI",
+      "page2015": 197,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 12 villages en 2015, 12 en 2013, 12 sous le même nom (Adogon, Ahicon, Akantè Zaloko, Akantè Zoungo, Ganhounmè, Holli, Houaidja, Kinsodji, Manfougbon, Monzoungoudo, Ouokon-Ahlan, Ouokon-Zoungomè)."
+    },
+    {
+      "commune": "BJ-ZO-ZAG",
+      "libelle2015": "ZAGNANADO CENTRE",
+      "libelle2013": "ZAGNANADO",
+      "page2015": 199,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 8 villages en 2015, 8 en 2013, 8 sous le même nom (Doga-Aga, Doga-Alikon, Doga-Domè, Kingon, Tokplégbé, Zagnanado, Zonmon, Zoungoudo)."
+    },
+    {
+      "commune": "BJ-ZO-ZOG",
+      "libelle2015": "ZOGBODOMEY CENTRE",
+      "libelle2013": "ZOGBODOMEY",
+      "page2015": 205,
+      "justification": "Même commune ; le libellé de 2013 n'a plus de correspondant direct en 2015. 7 villages en 2015, 7 en 2013, 7 sous le même nom (Ahoundomè, Atchia, Dovogon, Haya, Zado-Adagon, Zado-Gagbé, Zogbodomey)."
+    }
+  ]
+}

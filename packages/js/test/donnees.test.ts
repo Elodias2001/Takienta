@@ -62,7 +62,7 @@ describe("arrondissements", () => {
     expect(reel).toEqual(attendu);
   });
 
-  it("identifiants uniques, séquentiels par commune, source déclarée, niveau provisoire", () => {
+  it("identifiants uniques, séquentiels par commune, source déclarée, niveau officiel", () => {
     expect(new Set(arrondissements.map((a) => a.id)).size).toBe(546);
     for (const c of communes) {
       const numeros = arrondissements.filter((a) => a.parent === c.id).map((a) => Number(a.id.slice(-2)));
@@ -70,7 +70,7 @@ describe("arrondissements", () => {
     }
     for (const a of arrondissements) {
       expect(sources[a.source], a.id).toBeDefined();
-      expect(a.provisoire).toBe(true);
+      expect(a.provisoire).toBe(false);
     }
   });
 

@@ -72,8 +72,8 @@ const niveaux = [
     statut: "Fixés par l'article 4 de la loi n°2021-14 du 20 décembre 2021 portant code de l'administration territoriale, le texte le plus récent. Elle abroge la loi n°97-028, qui les avait créés. Leurs codes sont ceux de la norme ISO 3166-2:BJ. Leurs chefs-lieux sont fixés par le décret n°2016-397 du 7 juillet 2016." },
   { niveau: "Communes", n: compte.communes, conf: confiance.communes, source: "loi-2021-14",
     statut: `L'article 5 de la loi n°2021-14 nomme les 77 communes, par département. Le nom affiché est celui de cette loi : ${donnees.renommees.length} communes y sont écrites autrement qu'avant, et leur ancien nom reste un alias, donc toujours trouvable. Les libellés en majuscules de la loi n°2013-05 sont aussi gardés comme alias.` },
-  { niveau: "Arrondissements", n: compte.arrondissements, conf: confiance.arrondissements, source: "loi-2013-05", provisoire: donnees.arrondissementsProvisoires,
-    statut: "La loi n°2021-14 (article 562) garde les unités administratives de la loi n°2013-05, telles que modifiées par la loi n°2015-01. Les données suivent encore l'annexe de 2013 : la seule copie trouvée de l'annexe de 2015 est incomplète, d'où le statut provisoire." },
+  { niveau: "Arrondissements", n: compte.arrondissements, conf: confiance.arrondissements, source: "loi-2015-01", provisoire: donnees.arrondissementsProvisoires,
+    statut: `La loi n°2021-14 (article 562) garde les unités administratives de la loi n°2013-05, telles que modifiées par la loi n°2015-01, dont l'annexe remplace celle de 2013. Les données suivent cette annexe de 2015, relevée à l'image : ${nombre(compte.arrondissements)} arrondissements et ${nombre(compte.villages2015)} villages et quartiers de ville. Aucun arrondissement n'a été créé ni supprimé depuis 2013 ; ${donnees.arrondissementsRenommes.length} ont changé de libellé, gardent leur identifiant, et leur ancien nom reste un alias.${donnees.arrondissementsProvisoires ? " Le niveau reste marqué provisoire." : ""}` },
   { niveau: "Pôles", n: compte.poles, conf: confiance.poles, source: "cm-2026-10-07", provisoire: donnees.calquePoles.provisoire,
     statut: `Créés par le Conseil des ministres du 7 octobre 2026, dont le compte rendu, publié par le Secrétariat général du Gouvernement, donne la composition commune par commune. C'est une décision officielle, pas un décret. Recoupement : 77 communes, aucun doublon, aucun orphelin. Calque daté du ${esc(donnees.calquePoles.effectifAu)}.` },
 ];
@@ -112,7 +112,7 @@ const carteSource = (id, s) => {
     </article>`;
 };
 
-const loi2013 = sources["loi-2013-05"];
+const loi2015 = sources["loi-2015-01"];
 
 const corps = `<div class="wrap">
   <section class="tete">
@@ -172,6 +172,20 @@ const corps = `<div class="wrap">
       rapprochés des communes par leur nom ou leur alias.</p>
   </section>
 
+  <section class="section" aria-labelledby="noms-arrondissements">
+    <h2 id="noms-arrondissements">Les arrondissements renommés en 2015</h2>
+    <p>L'annexe de la loi n°2015-01 imprime ${donnees.arrondissementsRenommes.length} arrondissements sous un autre libellé qu'en 2013. Chacun est
+      rattaché à son identifiant par une ligne justifiée (même commune, villages en commun), écrite dans
+      <code>data/rapprochement-arrondissements.json</code>. L'identifiant ne change pas, et l'ancien nom reste un alias : une recherche
+      sur l'un ou l'autre trouve le même arrondissement.</p>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Identifiant</th><th scope="col">Nom selon la loi n°2015-01</th><th scope="col">Nom de 2013, gardé en alias</th></tr></thead>
+      <tbody>
+      ${donnees.arrondissementsRenommes.map((r) => `<tr><td><code class="id">${esc(r.id)}</code></td><td>${esc(r.nom)}</td><td>${esc(r.ancien)}</td></tr>`).join("\n      ")}
+      </tbody>
+    </table></div>
+  </section>
+
   <section class="section" aria-labelledby="confiance">
     <h2 id="confiance">Trois niveaux de confiance</h2>
     <div class="table"><table>
@@ -212,11 +226,11 @@ const corps = `<div class="wrap">
   <section class="section inconnu" aria-labelledby="inconnu">
     <h2 id="inconnu">Ce que nous ne savons pas encore</h2>
     <ul>
-      <li><b>Les arrondissements après 2013.</b> La loi n°2015-01 a remplacé l'annexe de la loi n°2013-05, et la loi n°2021-14 l'a maintenue. La seule copie trouvée de cette annexe de 2015 est incomplète : tant qu'on n'en a pas une entière, les arrondissements restent ceux de 2013.</li>
+      <li><b>Les arrondissements après 2015.</b> La loi n°2021-14 maintient l'annexe de la loi n°2015-01. Le 8 décembre 2026, aucun texte postérieur modifiant la liste n'a été trouvé dans la collection des lois de l'Assemblée nationale, la documenthèque du Secrétariat général du Gouvernement (dont le moteur de recherche était en panne) ni parmi les décisions récentes de la Cour constitutionnelle. Ce n'est pas une preuve d'absence : un texte signalé, avec sa source, serait intégré.</li>
       <li><b>L'orthographe de ${compte.graphiesDeduites} noms d'arrondissement sur ${compte.arrondissements}.</b> La loi les imprime sans accents et rien dans ses pages ne les atteste : ils sont marqués <code>deduite-du-libelle</code>.</li>
       <li><b>Un décret des pôles.</b> Le compte rendu du Conseil des ministres fixe leur composition, mais aucun décret n'a été retrouvé.</li>
       ${donnees.aucunChefLieuDePole ? `<li><b>Les chefs-lieux des pôles.</b> Le compte rendu n'en fixe aucun. Une liste diffusée par la presse en citait, mais un article de presse n'est pas une source : la valeur est laissée vide pour les ${compte.poles} pôles.</li>` : ""}
-      <li><b>Un écart dans la loi elle-même.</b> L'annexe de la loi n°2013-05 annonce 517 villages pour l'Atacora, alors que ses communes en totalisent 519. L'écart est dans le texte, il ne touche pas le nombre d'arrondissements.</li>
+      <li><b>Un écart dans l'ancienne annexe.</b> L'annexe de la loi n°2013-05 annonçait 517 villages pour l'Atacora, alors que ses communes en totalisaient 519. Celle de la loi n°2015-01, que suivent les données, en annonce 521 et ses communes tombent juste.</li>
       <li><b>Les portails officiels.</b> Le 28 septembre 2026, <code>instad.bj</code> répondait 503, <code>rgph5.instad.bj</code> répondait 403 et <code>data.gouv.bj</code> n'existait plus dans le DNS.</li>
     </ul>
   </section>
@@ -226,8 +240,8 @@ const corps = `<div class="wrap">
     <p>Le dépôt contient les sources et les tests. Pour recalculer l'empreinte de la loi qui fonde les arrondissements et la comparer à celle de cette page :</p>
     <pre><code>git clone ${esc(site.depot)}.git
 cd Takienta
-shasum -a 256 data/sources/loi-2013-05.pdf
-# attendu : ${esc(loi2013.sha256)}
+shasum -a 256 data/sources/loi-2015-01.pdf
+# attendu : ${esc(loi2015.sha256)}
 python3 -m pytest</code></pre>
     <p>Les tests échouent si un enregistrement n'a pas de source déclarée, si un compte ne tombe pas juste (12, 77, 546, 6) ou si un identifiant figé change.</p>
   </section>
