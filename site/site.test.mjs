@@ -601,6 +601,8 @@ describe("carte des communes et mode comparer", () => {
     expect(fiches).toHaveLength(donnees.compte.communes);
     const badges = (pages.carte.match(/<span class="badge provisoire">provisoire<\/span><br><code class="id">BJ-/g) ?? []).length;
     expect(badges).toBe(donnees.calquePoles.provisoire ? donnees.compte.communes : 0);
+    // Comparer suit le même calque : aucun badge écrit en dur.
+    expect(pages.comparer.includes('class="badge provisoire"')).toBe(donnees.calquePoles.provisoire);
     expect(pages.carte).not.toContain("non confirmé");
   });
 
