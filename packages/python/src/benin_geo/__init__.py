@@ -15,7 +15,7 @@ from ._donnees import SOURCES as sources
 from ._normaliser import normaliser
 from ._types import Arrondissement, CalquePoles, Commune, Departement, Hierarchie, Pole, Source
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "Arrondissement", "CalquePoles", "Commune", "Departement", "Hierarchie", "Pole", "Source",

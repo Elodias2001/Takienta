@@ -1,6 +1,6 @@
 {
   "name": "benin-geo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "La structure administrative du Bénin, avec la source de chaque enregistrement. Hors ligne, sans dépendance.",
   "license": "MIT",
   "author": "Elodias ADIMOU <nounagnonadimou@gmail.com>",
